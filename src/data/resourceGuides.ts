@@ -449,6 +449,18 @@ export const resourceGuides: readonly ResourceGuide[] = [
     updatedIsoDate: "2026-11-29",
     keywords: ["logistique", "douane", "énergie", "stock", "production", "qualité", "transport", "supply chain"],
   },
+  {
+    slug: "motion-design-studio-de-video-avec-claude-code-hyperframes",
+    title: "Motion design : transforme Claude Code en studio de vidéo avec Hyperframes",
+    summary: "Installe Hyperframes et FFmpeg, prépare tes références et ta charte graphique, puis colle des prompts pour des vidéos de lancement, des reels et du sound design.",
+    category: "design",
+    toolAuthor: "HeyGen (Hyperframes) et Open Design, prompts de Zoubeir Ibrahima",
+    toolLicense: "Apache-2.0",
+    sourceUrl: "https://github.com/heygen-com/hyperframes",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+    keywords: ["motion design", "animation", "vidéo", "reel", "lancement", "hyperframes", "ffmpeg", "elevenlabs", "voix off", "storyboard", "charte graphique", "sous-titres", "sound design", "open design"],
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
