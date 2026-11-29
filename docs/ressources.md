@@ -14,6 +14,12 @@ Sans extrait, la page d'un guide ne contenait pour Google qu'un titre, une phras
 
 Le découpage est dans `src/lib/resource-guide-preview/split-resource-guide-preview.ts`. Le plugin Vite `resource-guide-preview` (branché dans `vite.config.ts` et `vitest.config.ts`) le fait à la compilation : importer un guide avec `?resource-guide-preview` ne livre que l'extrait et les titres des sections verrouillées, jamais le texte verrouillé. Pour changer ce qui est public, déplace un titre `## ` dans le fichier du guide : le découpage suit.
 
+## Recherche
+
+La page `/ressources` a une barre de recherche (`src/components/resources/ResourceSearchBar.tsx`, logique dans `src/lib/resource-guide-search.ts`). Elle filtre côté navigateur : tous les mots tapés doivent être présents (accents et majuscules ignorés), dans le titre, le résumé, la catégorie, l'auteur de l'outil, les marques, le champ facultatif `keywords` du guide, l'extrait public et les titres des sections verrouillées. Le texte verrouillé n'est jamais cherché. Le HTML pré-rendu liste toujours toutes les ressources : la recherche ne change rien pour Google.
+
+Pour qu'un mot précis trouve un guide qui ne l'emploie pas (par exemple « responsive »), ajoute-le dans `keywords` de son entrée de `src/data/resourceGuides.ts`.
+
 ## Comment fonctionne l'inscription
 
 1. Le navigateur vérifie le prénom et l'e-mail : format, fautes de frappe courantes (`gmial.com`), adresses temporaires (`yopmail.com`...).
