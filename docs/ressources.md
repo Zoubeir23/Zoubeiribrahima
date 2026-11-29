@@ -65,3 +65,16 @@ Quatre guides décrivent le dépôt [Zoubeir23/claude-code-kit](https://github.c
 Quand un fichier du kit change (nombre d'agents, commandes d'installation, chemins), mets le guide correspondant à jour dans le même temps. Les chiffres cités (32 agents SEO, 18 agents de revue, 11 langages, 21 outils du serveur Search Console en version 0.4.2) sont à revérifier à chaque évolution.
 
 Les agents de revue et les règles de codage viennent d'ECC (MIT, Affaan Mustafa) : l'attribution reste dans `NOTICE.md` du kit et dans le guide.
+
+## Guides issus d'ECC
+
+Neuf guides décrivent des skills, commandes et agents du projet [affaan-m/ECC](https://github.com/affaan-m/ECC) (MIT, Affaan Mustafa), classés par thème, plus le guide « Tests et vérification » : slugs terminant par `-ecc`. Ils décrivent le dépôt amont, pas la copie locale de `~/.claude`, qui a dérivé (par exemple `/quality-gate`, `/verify`, `/tdd`, `/e2e` ne sont plus ceux du dépôt, ou n'y existent plus).
+
+Avant de publier ou de mettre à jour un de ces guides :
+
+- relire chaque skill, commande et agent cité dans le dépôt amont (`gh api repos/affaan-m/ECC/contents/<chemin>`), jamais dans la copie locale ;
+- vérifier la commande d'installation dans le README (version de `ecc-universal`, voies `setup` et `/plugin install ecc@ecc`) ;
+- ne citer que ce qui existe : 112 skills locaux d'origine ECC y sont présents, `claude-api` et `project-guidelines-example` non ;
+- les skills et agents `seo-*` du propriétaire ne viennent pas d'ECC : ils sont dans le guide `equipe-seo-32-agents-claude-code`.
+
+Points vérifiés à relire à chaque mise à jour : `safety-guard` est consultatif (aucun blocage réel), `/multi-plan` exige l'environnement externe ccg-workflow, `continuous-learning` est obsolète au profit de `continuous-learning-v2`.
