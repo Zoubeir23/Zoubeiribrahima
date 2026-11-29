@@ -82,7 +82,12 @@ function extractHeadingsFromMarkdown(markdown: string): { id: string; heading: s
       return;
     }
 
-    if (normalizedHeading === "table-des-matieres" || normalizedHeading === "sommaire") {
+    if (
+      normalizedHeading === "table-des-matieres" ||
+      normalizedHeading === "sommaire" ||
+      normalizedHeading === "table-of-contents" ||
+      normalizedHeading === "contents"
+    ) {
       return;
     }
 
