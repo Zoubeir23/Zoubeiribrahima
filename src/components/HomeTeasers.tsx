@@ -3,9 +3,9 @@ import Emoji from "@/components/Emoji";
 import HomeTeaserSection from "@/components/HomeTeaserSection";
 import Reveal from "@/components/Reveal";
 import TechnologyIcon from "@/components/TechnologyIcon";
-import { blogPosts } from "@/data/blogPosts";
 import { certificationIssuerCount, certifications, featuredCertifications } from "@/data/certifications";
 import { useLandingContent } from "@/hooks/useLandingContent";
+import { useLocalizedBlogPosts } from "@/hooks/useLocalizedBlogPosts";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
 import { certificationsContent } from "@/lib/certifications-content";
 import { experienceContent } from "@/lib/experience-content";
@@ -169,6 +169,7 @@ export const FaqTeaser = () => {
 
 export const LatestArticlesTeaser = () => {
   const teaser = useLocalizedContent(pageContent).teasers.blog;
+  const blogPosts = useLocalizedBlogPosts();
   const latestPosts = selectLatestBlogPosts(blogPosts, LATEST_ARTICLES_LIMIT);
 
   return (
