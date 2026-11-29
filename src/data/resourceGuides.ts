@@ -20,6 +20,8 @@ export interface ResourceGuide {
   /** Brands whose logos illustrate the guide (one or two). */
   brands: readonly ResourceBrand[];
   updatedIsoDate: string;
+  /** Extra words people may type to find the guide (synonyms, related terms); only used by the hub search. */
+  keywords?: readonly string[];
 }
 
 export const resourceGuideCategoryLabels: Record<ResourceGuideCategory, string> = {
@@ -337,6 +339,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["tdd", "test", "tests", "playwright", "couverture", "qualité", "bug", "régression"],
   },
   {
     slug: "planifier-et-explorer-avant-de-coder-claude-code-ecc",
@@ -348,6 +351,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["plan", "prd", "architecture", "documentation", "adr", "brief", "cahier des charges"],
   },
   {
     slug: "securite-claude-code-skills-agentshield-ecc",
@@ -359,6 +363,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["sécurité", "faille", "vulnérabilité", "owasp", "secret", "permissions", "mcp", "injection"],
   },
   {
     slug: "memoire-et-contexte-claude-code-skills-ecc",
@@ -370,6 +375,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["mémoire", "contexte", "session", "compactage", "limite", "tokens", "reprendre"],
   },
   {
     slug: "boucles-et-agents-paralleles-claude-code-ecc",
@@ -381,6 +387,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["boucle", "autonome", "parallèle", "tmux", "orchestration", "multi-agents", "worktree"],
   },
   {
     slug: "skills-par-langage-claude-code-ecc",
@@ -392,6 +399,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "python", "typescript", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["python", "go", "golang", "rust", "java", "kotlin", "c++", "typescript", "django", "laravel", "spring", "swift", "flutter", "langage"],
   },
   {
     slug: "backend-base-de-donnees-et-deploiement-claude-code-ecc",
@@ -403,6 +411,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "typescript", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["api", "sql", "postgres", "docker", "migration", "déploiement", "ci/cd", "production", "serveur", "mcp"],
   },
   {
     slug: "frontend-design-et-medias-claude-code-ecc",
@@ -414,6 +423,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "nextjs", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["responsive", "mobile", "css", "interface", "ui", "react", "nextjs", "présentation", "slides", "image", "vidéo", "vitesse", "performance"],
   },
   {
     slug: "contenu-recherche-et-reseaux-sociaux-claude-code-ecc",
@@ -425,6 +435,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "linkedin", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["linkedin", "twitter", "x", "newsletter", "article", "post", "rédaction", "veille", "investisseurs", "marketing"],
   },
   {
     slug: "skills-metiers-logistique-industrie-claude-code-ecc",
@@ -436,6 +447,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     sourceUrl: "https://github.com/affaan-m/ECC",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
+    keywords: ["logistique", "douane", "énergie", "stock", "production", "qualité", "transport", "supply chain"],
   },
 ];
 

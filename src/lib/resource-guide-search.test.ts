@@ -56,6 +56,14 @@ describe("filterResourceGuides", () => {
     expect(filterResourceGuides(guides, "responsive").map((guide) => guide.slug)).toEqual(["design-mobile"]);
   });
 
+  it("trouve par les mots-clés d'un guide et par le texte public fourni en plus", () => {
+    const withKeywords = [buildGuide({ slug: "avec-mots-cles", title: "Autre sujet", summary: "Rien de lié.", keywords: ["responsive", "mobile"] })];
+    expect(filterResourceGuides(withKeywords, "responsive").map((guide) => guide.slug)).toEqual(["avec-mots-cles"]);
+    expect(filterResourceGuides(guides, "plan caché")).toEqual([]);
+    const readExtraText = (guide: ResourceGuide) => (guide.slug === "seo" ? "Le plan caché du guide" : "");
+    expect(filterResourceGuides(guides, "plan caché", readExtraText).map((guide) => guide.slug)).toEqual(["seo"]);
+  });
+
   it("garde l'ordre d'origine et ne modifie pas la liste reçue", () => {
     const copy = [...guides];
     expect(filterResourceGuides(guides, "audit").map((guide) => guide.slug)).toEqual(["audit-securite", "seo"]);
