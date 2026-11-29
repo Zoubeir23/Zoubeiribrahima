@@ -360,6 +360,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "memoire-et-contexte-claude-code-skills-ecc",
+    title: "Mémoire et contexte : sauvegarder, reprendre et faire apprendre Claude Code",
+    summary: "Sept skills et onze commandes ECC pour économiser le contexte, sauvegarder une session et retenir ce qui marche.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
