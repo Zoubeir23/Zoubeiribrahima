@@ -327,6 +327,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "python", "github"],
     updatedIsoDate: "2026-11-17",
   },
+  {
+    slug: "tests-et-verification-claude-code-skills-ecc",
+    title: "Tests et vérification : les skills ECC qui évitent le code cassé",
+    summary: "Cinq skills, des commandes et deux agents du projet ECC pour écrire les tests d'abord et vérifier le travail de Claude avant de fusionner.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
