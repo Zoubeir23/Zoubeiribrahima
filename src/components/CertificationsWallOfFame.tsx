@@ -3,12 +3,14 @@ import IssuerLogo from "@/components/IssuerLogo";
 import Reveal from "@/components/Reveal";
 import { getSubheadingTag } from "@/lib/heading-levels";
 import SectionHeading, { type SectionHeadingLevel } from "@/components/SectionHeading";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
 import {
   certificationIssuerCount,
   certifications,
   featuredCertifications,
 } from "@/data/certifications";
+import { getCertificationTitle } from "@/lib/certification-display";
 import { certificationsContent } from "@/lib/certifications-content";
 
 const FEATURED_CERTIFICATIONS_LIMIT = 8;
@@ -22,6 +24,7 @@ const extractYear = (date: string): string => date.match(/\d{4}/)?.[0] ?? "-";
 const CertificationsWallOfFame = ({ headingAs }: { headingAs?: SectionHeadingLevel }) => {
   const CardHeading = getSubheadingTag(headingAs, 1);
   const content = useLocalizedContent(certificationsContent);
+  const { language } = useLanguage();
 
   return (
     <section
@@ -61,7 +64,7 @@ const CertificationsWallOfFame = ({ headingAs }: { headingAs?: SectionHeadingLev
                   {categoryLabel} · {extractYear(certification.date)}
                 </span>
                 <CardHeading className="font-display text-sm uppercase leading-tight text-white sm:text-base">
-                  {certification.featuredTitle ?? certification.title}
+                  {certification.featuredTitle ?? getCertificationTitle(certification, language)}
                 </CardHeading>
                 {certification.certUrl ? (
                   <span className="mt-2 font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">

@@ -119,18 +119,18 @@ export const experienceContent: Record<LandingLanguage, ExperienceContent> = {
     ],
     education: [
       {
-        degree: "Licence IAGE",
-        school: "ISI — Institut Supérieur d'Informatique, Dakar",
+        degree: "Bachelor's degree in Business Computing (IAGE)",
+        school: "ISI — Higher Institute of Computer Science, Dakar",
         period: "2023 — 2026 (ongoing)",
       },
       {
-        degree: "BTS Informatique de Gestion",
+        degree: "BTS in Business Computing (higher technician diploma)",
         school: "ISI, Dakar, Senegal",
         period: "2023 — 2025",
       },
       {
-        degree: "Baccalauréat Série C",
-        school: "École Communautaire Arabo-Islamique, Mitsoudjé, Comoros",
+        degree: "Baccalaureate (Series C)",
+        school: "Arabic-Islamic Community School, Mitsoudjé, Comoros",
         period: "2023",
       },
     ],

@@ -1,11 +1,14 @@
 import { Award, ExternalLink } from "lucide-react";
 import IssuerLogo from "@/components/IssuerLogo";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
 import { certifications } from "@/data/certifications";
+import { getCertificationDate, getCertificationTitle } from "@/lib/certification-display";
 import { certificationsContent } from "@/lib/certifications-content";
 
 const CertificationsSection = () => {
   const content = useLocalizedContent(certificationsContent);
+  const { language } = useLanguage();
 
   return (
     <section className="border-y border-[var(--surface-border)] bg-[var(--surface-base)]">
@@ -31,8 +34,8 @@ const CertificationsSection = () => {
                   <IssuerLogo issuer={certification.issuer} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="line-clamp-2 font-display text-sm uppercase leading-tight text-white">{certification.title}</h4>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">{certification.date}</p>
+                  <h4 className="line-clamp-2 font-display text-sm uppercase leading-tight text-white">{getCertificationTitle(certification, language)}</h4>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">{getCertificationDate(certification, language)}</p>
                   {certification.skills && certification.skills.length > 0 ? (
                     <ul className="mt-2 flex flex-wrap gap-1">
                       {certification.skills.map((skill) => (
