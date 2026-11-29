@@ -1,16 +1,17 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Navbar from "@/components/Navbar";
-import { blogPosts } from "@/data/blogPosts";
 import { ArrowLeft, ArrowUp, Check, Copy, List } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import { useLocalizedBlogPosts } from "@/hooks/useLocalizedBlogPosts";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
 import BlogArticleCallToAction from "@/components/BlogArticleCallToAction";
 import BlogBreadcrumb from "@/components/BlogBreadcrumb";
 import SiteFooter from "@/components/SiteFooter";
 import { usePageMetadata } from "@/hooks/usePageMetadata";
+import { blogInterfaceContent } from "@/lib/blog-interface-content";
 import { toMetaDescription } from "@/lib/meta-description";
 import { pageContent } from "@/lib/page-content";
 
@@ -122,6 +123,7 @@ function useReadingProgress() {
 }
 
 function CopyButton({ code }: { code: string }) {
+  const interfaceText = useLocalizedContent(blogInterfaceContent);
   const [copied, setCopied] = useState(false);
   const handleCopy = useCallback(async () => {
     await navigator.clipboard.writeText(code.trim());
@@ -132,10 +134,10 @@ function CopyButton({ code }: { code: string }) {
     <button
       onClick={handleCopy}
       className="absolute top-3 right-3 flex items-center gap-1.5 bg-[var(--surface-base)] border border-[var(--surface-border)] text-white/55 hover:text-[var(--accent-orange)] hover:border-[var(--accent-violet)] px-2 py-1 font-display font-black text-[9px] uppercase tracking-[0.2em] transition-all duration-150 z-10 rounded-md"
-      aria-label="Copier le code"
+      aria-label={interfaceText.copyCodeLabel}
     >
       {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
-      {copied ? "Copié !" : "Copier"}
+      {copied ? interfaceText.copiedButton : interfaceText.copyButton}
     </button>
   );
 }
@@ -144,8 +146,10 @@ const BlogArticle = () => {
   const renderedHeadingIdCounts = new Map<string, number>();
   const articleRef = useRef<HTMLElement | null>(null);
   const { slug } = useParams<{ slug: string }>();
+  const blogPosts = useLocalizedBlogPosts();
   const post = blogPosts.find((item) => item.slug === slug);
   const blogMeta = useLocalizedContent(pageContent).blog;
+  const interfaceText = useLocalizedContent(blogInterfaceContent);
   usePageMetadata({
     title: `${post?.title ?? blogMeta.title} | Zoubeir Ibrahima`,
     description: post ? toMetaDescription(post.excerpt) : blogMeta.description,
@@ -237,21 +241,21 @@ const BlogArticle = () => {
       .filter((p) => p.slug !== post.slug && p.category !== post.category)
       .slice(0, 3 - sameCategory.length);
     return [...sameCategory, ...others];
-  }, [post]);
+  }, [blogPosts, post]);
 
   if (!post) {
     return (
       <main className="min-h-screen bg-[var(--surface-base)] text-white">
         <Navbar />
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-32 pb-24">
-          <h1 className="font-display font-black text-4xl uppercase">Article introuvable</h1>
-          <p className="mt-4 font-body text-white/80">L'article demandé n'existe pas ou a été déplacé.</p>
+          <h1 className="font-display font-black text-4xl uppercase">{interfaceText.articleNotFoundTitle}</h1>
+          <p className="mt-4 font-body text-white/80">{interfaceText.articleNotFoundText}</p>
           <Link
             to="/blog"
             className="mt-8 inline-flex items-center gap-2 border border-[var(--surface-border)] bg-white text-[var(--surface-deepest)] px-4 py-2 font-display font-black uppercase tracking-[0.15em] rounded-full"
           >
             <ArrowLeft className="w-4 h-4" />
-            Retour au blog
+            {interfaceText.backToBlog}
           </Link>
         </section>
       </main>
@@ -312,9 +316,9 @@ const BlogArticle = () => {
                         <List className="w-4 h-4 text-[var(--surface-deepest)]" />
                       </div>
                       <div className="text-left">
-                        <span className="block text-white">Table des matières</span>
+                        <span className="block text-white">{interfaceText.tableOfContents}</span>
                         <span className="block text-[9px] font-body font-normal text-white/60 mt-0.5">
-                          {toc.length} sections
+                          {interfaceText.sectionCount(toc.length)}
                         </span>
                       </div>
                     </span>
@@ -477,7 +481,7 @@ const BlogArticle = () => {
               {relatedArticles.length > 0 && (
                 <div className="mt-16 pt-10 border-t border-[var(--surface-border)]">
                   <h2 className="font-display font-black text-2xl sm:text-3xl uppercase mb-6">
-                    Articles <span className="text-white/35">à lire ensuite</span>
+                    {interfaceText.relatedArticlesLead} <span className="text-white/35">{interfaceText.relatedArticlesAccent}</span>
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {relatedArticles.map((rel) => (
@@ -506,7 +510,7 @@ const BlogArticle = () => {
                             {rel.excerpt}
                           </p>
                           <p className="mt-3 font-display font-black text-[9px] uppercase tracking-[0.2em] text-[var(--accent-orange)]">
-                            Lire {"->"}
+                            {interfaceText.readShort} {"->"}
                           </p>
                         </div>
                       </Link>
@@ -527,10 +531,10 @@ const BlogArticle = () => {
                     </div>
                     <div>
                       <p className="font-display font-black text-[10px] uppercase tracking-[0.25em] text-white">
-                        Table des matières
+                        {interfaceText.tableOfContents}
                       </p>
                       <p className="font-body text-[9px] text-white/60 mt-0.5">
-                        {toc.length} sections
+                        {interfaceText.sectionCount(toc.length)}
                       </p>
                     </div>
                   </div>
@@ -571,10 +575,10 @@ const BlogArticle = () => {
                       />
                     </div>
                     <p className="mt-2 font-body text-[9px] text-white/60 text-center">
-                      {progress < 25 && "Ça commence bien !"}
-                      {progress >= 25 && progress < 50 && "Vous êtes à mi-chemin !"}
-                      {progress >= 50 && progress < 75 && "Continuez, vous y êtes presque !"}
-                      {progress >= 75 && "Fantastique, presque fini !"}
+                      {progress < 25 && interfaceText.progressStart}
+                      {progress >= 25 && progress < 50 && interfaceText.progressHalfway}
+                      {progress >= 50 && progress < 75 && interfaceText.progressAlmostThere}
+                      {progress >= 75 && interfaceText.progressDone}
                     </p>
                   </div>
                 </Card>
@@ -588,7 +592,7 @@ const BlogArticle = () => {
           <button
             onClick={scrollToTop}
             className="fixed bottom-6 right-6 z-50 bg-white text-[var(--surface-deepest)] border border-[var(--surface-border)] p-3 hover:bg-[var(--surface-raised)] hover:text-[var(--accent-orange)] transition-all duration-150 rounded-md"
-            aria-label="Retour en haut de page"
+            aria-label={interfaceText.backToTop}
           >
             <ArrowUp className="w-5 h-5" />
           </button>

@@ -1,17 +1,32 @@
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import BlogReadingPaths from "@/components/BlogReadingPaths";
 import { blogReadingPaths } from "@/data/blogReadingPaths";
+import { LanguageProvider } from "@/hooks/useLanguage";
+import { blogInterfaceContent } from "@/lib/blog-interface-content";
+
+afterEach(() => window.localStorage.clear());
 
 const renderPaths = () =>
   render(
-    <MemoryRouter>
-      <BlogReadingPaths />
-    </MemoryRouter>,
+    <LanguageProvider>
+      <MemoryRouter>
+        <BlogReadingPaths />
+      </MemoryRouter>
+    </LanguageProvider>,
   );
 
 describe("BlogReadingPaths", () => {
+  it("shows the reading paths in English when the site language is English", () => {
+    window.localStorage.setItem("language", "en");
+    renderPaths();
+    for (const readingPath of blogReadingPaths) {
+      const englishTitle = blogInterfaceContent.en.readingPathTexts[readingPath.identifier].title;
+      expect(screen.getByRole("heading", { level: 3, name: englishTitle })).toBeInTheDocument();
+    }
+  });
+
   it("introduces the section with a level two heading", () => {
     renderPaths();
     expect(screen.getByRole("heading", { level: 2, name: /parcours/i })).toBeInTheDocument();
