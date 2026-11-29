@@ -463,15 +463,15 @@ export const resourceGuides: readonly ResourceGuide[] = [
   },
   {
     slug: "ma-config-claude-code-complete-le-kit-pret-a-copier",
-    title: "Ma config Claude Code complète : le kit prêt à copier, étape par étape",
-    summary: "Règles, 18 agents de revue, équipe SEO et orchestrateur : l'ordre d'installation, la sauvegarde avant de copier et un prompt qui installe tout sans rien écraser.",
+    title: "Ma config Claude Code complète : clone mon dossier ~/.claude",
+    summary: "Mon dossier ~/.claude complet est sur GitHub : skills, agents, commandes, règles et hooks. Clone-le sur une nouvelle machine ou pioche dedans sans rien écraser.",
     category: "productivity",
-    toolAuthor: "Zoubeir Ibrahima (adapté d'ECC, Affaan Mustafa)",
-    toolLicense: "MIT",
-    sourceUrl: "https://github.com/Zoubeir23/claude-code-kit",
+    toolAuthor: "Zoubeir Ibrahima (en partie adapté d'ECC, Affaan Mustafa)",
+    toolLicense: null,
+    sourceUrl: "https://github.com/Zoubeir23/claude-config",
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
-    keywords: ["config", "configuration", "claude.md", "kit", "règles", "agents", "skills", "installation", "seo", "revue", "orchestrateur", "starter", "modèle"],
+    keywords: ["config", "configuration", "claude.md", "kit", "dotfiles", "clone", "github", "règles", "agents", "skills", "installation", "seo", "revue", "orchestrateur", "starter", "modèle"],
   },
 ];
 

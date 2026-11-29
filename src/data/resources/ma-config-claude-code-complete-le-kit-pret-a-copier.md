@@ -1,87 +1,88 @@
 ## À quoi ça sert
 
-Claude Code devient vraiment utile quand on lui donne un cadre : des règles de travail, des relecteurs spécialisés, une équipe d'agents pour un métier précis. Construire ce cadre prend des semaines d'essais.
+Claude Code devient vraiment utile quand on lui donne un cadre : des règles de travail, des relecteurs spécialisés, des commandes, des skills. Construire ce cadre prend des semaines d'essais.
 
-Ma propre configuration est publiée dans un dépôt public, le kit Claude Code. Ce guide est la vue d'ensemble : ce qu'il contient, dans quel ordre l'installer, comment éviter d'écraser ce que tu as déjà, et comment vérifier que tout est en place.
+Tout mon dossier `~/.claude` est publié sur GitHub, dans le dépôt `claude-config`. Ce guide t'explique comment le récupérer : sur une nouvelle machine, ou en piochant seulement ce qui t'intéresse si tu as déjà ta propre configuration.
 
-## Ce que contient le kit
+## Deux dépôts, deux usages
 
-| Dossier | Contenu |
-| --- | --- |
-| `config/` | Un modèle de `CLAUDE.md` et les règles de codage : un dossier commun et un dossier par langage (11 langages). |
-| `review/agents/` | 18 agents : revue de code, sécurité, tests d'abord, planification, tests de bout en bout, documentation, et un relecteur par langage. |
-| `seo/` | 32 agents SEO, et le skill `setup-seo-team` qui installe le serveur MCP Google Search Console. |
-| `orchestrator/` | Le skill `orchestrator`, son lanceur et la synchronisation vers Antigravity CLI. |
+| Dépôt | Ce que c'est | Quand le prendre |
+| --- | --- | --- |
+| [claude-config](https://github.com/Zoubeir23/claude-config) | Mon `~/.claude` complet et portable : 217 skills, 69 agents, 60 commandes, les règles de 12 dossiers (commun et 11 langages), les scripts de hooks et un modèle de réglages. | Tu veux toute ma configuration, ou tu veux choisir dedans. |
+| [claude-code-kit](https://github.com/Zoubeir23/claude-code-kit) | Une sélection prête à copier : règles, 18 agents de revue, équipe SEO, orchestrateur. Licence MIT. | Tu veux le minimum, bien rangé, avec des guides pour chaque partie. |
 
-Le dépôt est sous licence MIT : [github.com/Zoubeir23/claude-code-kit](https://github.com/Zoubeir23/claude-code-kit). Il ne contient aucune clé.
+Ce guide suit `claude-config`. Le kit reste le bon choix pour démarrer petit : voir [Le socle Claude Code](https://zoubeir.me/ressources/socle-claude-code-claude-md-regles-agents-de-revue).
+
+## Ce que contient claude-config, et ce qu'il ne contient pas
+
+Dedans : les règles, les agents, les commandes, les skills, les contextes, les scripts des hooks et des validateurs, la liste des plugins, un fichier de réglages d'exemple (`settings.example.json`) et le `CLAUDE.md`.
+
+Dehors, volontairement : tes identifiants (`~/.claude.json`, `.credentials.json`), le vrai `settings.json`, l'historique, les sessions et les transcriptions, les caches. Le `.gitignore` fonctionne en liste blanche : un nouveau fichier est ignoré tant qu'il n'est pas autorisé.
 
 ## D'où vient chaque pièce
 
-- Les dossiers `seo/` et `orchestrator/` sont de moi.
-- Les règles de `config/rules/` et les agents de `review/agents/` sont adaptés du projet ECC d'Affaan Mustafa (licence MIT, [github.com/affaan-m/ECC](https://github.com/affaan-m/ECC)). Le fichier `NOTICE.md` du kit conserve l'attribution.
-- Le serveur MCP Search Console n'est pas dans le kit : le skill `setup-seo-team` l'installe depuis PyPI. Il est publié par Amin Foroutan, licence MIT.
+- Mes règles de travail, mes agents SEO, l'orchestrateur et mes scripts sont de moi.
+- Une grande partie des skills, des agents de revue, des commandes et des règles de codage est adaptée du projet ECC d'Affaan Mustafa (licence MIT, [github.com/affaan-m/ECC](https://github.com/affaan-m/ECC)). D'autres skills viennent d'autres auteurs.
+- Le dépôt ne déclare pas de licence globale. Pour ta propre configuration, sers-toi librement. Si tu veux republier un skill, lis d'abord la licence de son auteur.
 
-## 1. Récupérer le kit
+## 1. Cas simple : une machine sans configuration
 
-```bash
-git clone https://github.com/Zoubeir23/claude-code-kit.git
-cd claude-code-kit
-```
-
-## 2. Sauvegarder ce que tu as déjà
-
-Les commandes d'installation copient des fichiers dans `~/.claude`. Si un fichier du même nom existe, il est remplacé. Fais donc une copie avant :
+Si ton dossier `~/.claude` n'existe pas encore, ou si tu veux repartir de zéro, clone le dépôt directement à sa place :
 
 ```bash
-mkdir -p ~/sauvegarde-claude
-cp -R ~/.claude/agents ~/.claude/rules ~/sauvegarde-claude/ 2>/dev/null
-cp ~/.claude/CLAUDE.md ~/sauvegarde-claude/ 2>/dev/null
+git clone https://github.com/Zoubeir23/claude-config.git ~/.claude
+cd ~/.claude/scripts && bun install
+cp ~/.claude/settings.example.json ~/.claude/settings.json
 ```
 
-Les `2>/dev/null` évitent une erreur si un de ces éléments n'existe pas encore.
-
-## 3. Installer le socle : règles, agents de revue, CLAUDE.md
-
-```bash
-cp review/agents/*.md ~/.claude/agents/
-mkdir -p ~/.claude/rules && cp -R config/rules/* ~/.claude/rules/
-```
-
-Pour le `CLAUDE.md`, ne remplace pas le tien. Copie le modèle sous un autre nom, puis reprends ce qui t'intéresse :
-
-```bash
-cp config/CLAUDE.md ~/.claude/CLAUDE.modele.md
-```
-
-Si tu n'as pas encore de `CLAUDE.md`, tu peux copier le modèle directement, puis l'adapter à ta façon de travailler :
-
-```bash
-cp config/CLAUDE.md ~/.claude/CLAUDE.md
-```
-
-Le détail de ce socle est dans le guide [Le socle Claude Code](https://zoubeir.me/ressources/socle-claude-code-claude-md-regles-agents-de-revue).
-
-## 4. Installer l'équipe SEO
-
-Copie d'abord le skill d'installation :
-
-```bash
-mkdir -p ~/.claude/skills && cp -R seo/skills/setup-seo-team ~/.claude/skills/
-```
-
-Lance ensuite Claude Code dans le dossier du kit et demande :
+La deuxième commande installe les dépendances des scripts de hooks (il faut Bun). La troisième crée tes réglages à partir de l'exemple : relis-les et adapte-les à ton projet. Ensuite, reconnecte tes serveurs MCP et tes plugins, car les accès ne sont jamais publiés. Dans Claude Code :
 
 ```text
-Utilise le skill setup-seo-team pour installer l'équipe SEO.
+/mcp
+/plugin
 ```
 
-Le skill déroule les étapes : prérequis, clé Google Cloud (que tu fournis toi-même), serveur MCP, copie des 32 agents, validation. La clé du compte de service reste sur ta machine, jamais dans Git. Les guides détaillés : [l'équipe SEO de 32 agents](https://zoubeir.me/ressources/equipe-seo-32-agents-claude-code) et [le branchement à Google Search Console](https://zoubeir.me/ressources/brancher-google-search-console-a-claude-code).
+## 2. Cas courant : tu as déjà un ~/.claude
 
-## 5. Installer l'orchestrateur (facultatif)
+N'écrase rien. Clone le dépôt dans un autre dossier, puis pioche :
 
-L'orchestrateur fait travailler Claude Code avec Antigravity CLI. Il demande Antigravity CLI et Bun. Les étapes sont dans le fichier `orchestrator/README.md` du kit, et dans le guide [Orchestrer Claude Code et Antigravity](https://zoubeir.me/ressources/orchestrer-claude-code-et-antigravity). Saute cette étape si tu n'utilises pas Antigravity.
+```bash
+git clone https://github.com/Zoubeir23/claude-config.git ~/claude-config-source
+mkdir -p ~/sauvegarde-claude
+cp -R ~/.claude/agents ~/.claude/rules ~/.claude/commands ~/.claude/skills ~/sauvegarde-claude/ 2>/dev/null
+```
 
-## 6. Vérifier que tout est en place
+La sauvegarde protège ce que tu as déjà. Ensuite, copie seulement les morceaux que tu veux. Par exemple les règles et les agents :
+
+```bash
+mkdir -p ~/.claude/rules ~/.claude/agents
+cp -R ~/claude-config-source/rules/* ~/.claude/rules/
+cp ~/claude-config-source/agents/*.md ~/.claude/agents/
+```
+
+Pour un skill précis, copie son dossier :
+
+```bash
+cp -R ~/claude-config-source/skills/NOM-DU-SKILL ~/.claude/skills/
+```
+
+## 3. Ce que tu ne dois pas copier tel quel
+
+- **`CLAUDE.md`** : c'est le mien, avec mes préférences personnelles (langue, ton, façon de travailler). Copie-le sous un autre nom, par exemple `CLAUDE.modele.md`, et reprends ce qui te correspond.
+- **`projects/`** : ce sont mes notes de mémoire. Elles décrivent mon environnement, pas le tien.
+- **`settings.example.json`** : un exemple, pas un réglage à garder. Relis les autorisations avant de l'activer.
+
+## 4. L'orchestration avec Antigravity (facultatif)
+
+Le dépôt contient une synchronisation vers Antigravity CLI. Elle recopie règles, skills, agents et hooks vers `agy` :
+
+```bash
+cd ~/.claude/scripts && bun run antigravity-sync
+```
+
+N'y touche pas si tu n'utilises pas Antigravity. Le guide [Orchestrer Claude Code et Antigravity](https://zoubeir.me/ressources/orchestrer-claude-code-et-antigravity) détaille cette partie.
+
+## 5. Vérifier que tout est en place
 
 Redémarre Claude Code, puis ouvre la liste des agents :
 
@@ -89,36 +90,31 @@ Redémarre Claude Code, puis ouvre la liste des agents :
 /agents
 ```
 
-Tu dois y retrouver les 18 agents de revue. Contrôle aussi les fichiers copiés :
+Contrôle aussi les fichiers copiés :
 
 ```bash
 ls ~/.claude/agents | wc -l
 ls ~/.claude/rules
 ```
 
-## 7. Le prompt qui installe tout à ta place
+## 6. Le prompt qui fait le tri à ta place
 
-Si tu préfères que Claude fasse l'installation, colle ceci dans Claude Code, dans le dossier du kit :
+Colle ceci dans Claude Code après avoir cloné le dépôt dans `~/claude-config-source` :
 
 ```text
-Installe le kit de ce dossier dans mon ~/.claude, sans rien écraser sans mon accord.
+Compare ma configuration ~/.claude avec ~/claude-config-source, sans rien modifier.
 
-1. Liste ce qui existe déjà dans ~/.claude/agents, ~/.claude/rules et ~/.claude/CLAUDE.md.
-2. Dis-moi quels fichiers du kit auraient le même nom qu'un fichier existant.
-3. Fais une sauvegarde de ces fichiers dans ~/sauvegarde-claude.
-4. Copie les agents de review/agents et les règles de config/rules.
-5. Copie le modèle config/CLAUDE.md sous le nom CLAUDE.modele.md, sans toucher à mon CLAUDE.md.
-6. Pour l'équipe SEO et l'orchestrateur, explique-moi les prérequis et attends mon feu vert.
+1. Liste les agents, règles, commandes et skills du dépôt que je n'ai pas.
+2. Liste ceux qui ont le même nom qu'un des miens mais un contenu différent.
+3. Classe les nouveautés par intérêt pour mon travail : [décris ton métier et tes langages].
+4. Propose un plan de copie : ce que tu copierais, ce que tu laisserais, pourquoi.
+5. Prévois une sauvegarde dans ~/sauvegarde-claude avant toute copie.
 
-Termine par un tableau : fichier, action faite, sauvegarde ou non.
+Ne copie ni CLAUDE.md, ni projects/, ni settings. Attends mon accord avant d'écrire quoi que ce soit.
 ```
 
-## 8. Ce que le kit ne contient pas
+## 7. Vérifie avant de faire confiance
 
-Mes skills personnels, mes réglages (`settings.json`, hooks, permissions) et mes serveurs MCP ne sont pas dans le kit : ils contiennent des chemins et des accès propres à ma machine. Ne cherche pas à les copier. Pars plutôt du `CLAUDE.md` et des règles, puis ajoute tes propres réglages au fil de tes besoins.
+Lis chaque agent, chaque règle et chaque script de hook avant de l'activer : ils s'exécutent sur ta machine. Une règle qui ne te correspond pas fera perdre du temps à Claude comme à toi. Un `CLAUDE.md` court est mieux respecté qu'un long : retire ce que tu n'utilises pas.
 
-## 9. Vérifie avant de faire confiance
-
-Lis chaque agent et chaque règle avant de les garder : une règle qui ne te correspond pas fera perdre du temps à Claude comme à toi. Un `CLAUDE.md` court est mieux respecté qu'un long : retire ce que tu n'utilises pas.
-
-Source : [claude-code-kit sur GitHub](https://github.com/Zoubeir23/claude-code-kit), licence MIT.
+Source : [claude-config sur GitHub](https://github.com/Zoubeir23/claude-config).
