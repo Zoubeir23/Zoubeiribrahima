@@ -3,11 +3,35 @@ import {
   MAXIMUM_FIRST_NAME_LENGTH,
   findEmailDomainCorrection,
   isDisposableEmailDomain,
+  createSubscriberSchema,
   readEmailDomain,
+  readSubscriberLanguage,
   subscriberSchema,
 } from "./subscriber-validation";
 
 const VALID_INPUT = { firstName: "Awa", email: "awa.diop@gmail.com", resourceSlug: "claude-seo-audit-de-site" };
+
+describe("createSubscriberSchema en anglais", () => {
+  const englishSchema = createSubscriberSchema("en");
+
+  it("donne les messages d'erreur en anglais", () => {
+    const invalidFirstName = englishSchema.safeParse({ ...VALID_INPUT, firstName: "123" });
+    const invalidEmail = englishSchema.safeParse({ ...VALID_INPUT, email: "awa" });
+    const disposableEmail = englishSchema.safeParse({ ...VALID_INPUT, email: "awa@yopmail.com" });
+    const typoEmail = englishSchema.safeParse({ ...VALID_INPUT, email: "awa@gmial.com" });
+    expect(invalidFirstName.success ? "" : invalidFirstName.error.issues[0].message).toBe("Enter your first name, using letters.");
+    expect(invalidEmail.success ? "" : invalidEmail.error.issues[0].message).toBe("This email address is not valid.");
+    expect(disposableEmail.success ? "" : disposableEmail.error.issues[0].message).toMatch(/^Temporary email addresses/);
+    expect(typoEmail.success ? "" : typoEmail.error.issues[0].message).toBe("Did you mean awa@gmail.com?");
+  });
+
+  it("lit la langue du visiteur dans le corps de la requête, français par défaut", () => {
+    expect(readSubscriberLanguage({ language: "en" })).toBe("en");
+    expect(readSubscriberLanguage({ language: "de" })).toBe("fr");
+    expect(readSubscriberLanguage({})).toBe("fr");
+    expect(readSubscriberLanguage(null)).toBe("fr");
+  });
+});
 
 describe("subscriberSchema", () => {
   it("accepte un prénom et un e-mail valides, e-mail ramené en minuscules", () => {

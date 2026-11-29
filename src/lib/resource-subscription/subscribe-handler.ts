@@ -2,7 +2,12 @@ import { fingerprintEmail } from "./email-fingerprint.js";
 import type { MailDomainStatus } from "./mail-domain-check.js";
 import type { RegisteredEmailStore } from "./registered-email-store.js";
 import type { ContactStore } from "./resend-contact-store.js";
-import { SUBSCRIBER_MESSAGES, readEmailDomain, subscriberSchema } from "./subscriber-validation.js";
+import {
+  SUBSCRIBER_MESSAGES_BY_LANGUAGE,
+  createSubscriberSchema,
+  readEmailDomain,
+  readSubscriberLanguage,
+} from "./subscriber-validation.js";
 
 // Handles one access request to the resource library: validates the first name and email, checks that the
 // domain receives mail, then saves the contact. The browser shows the resource only after a success.
@@ -60,17 +65,18 @@ export async function handleResourceSubscription(
   // A robot gets the same answer as a person, so it learns nothing, but nothing is saved.
   if (isFilledTrapField(rawBody)) return succeed();
 
-  const parsed = subscriberSchema.safeParse(rawBody);
+  const messages = SUBSCRIBER_MESSAGES_BY_LANGUAGE[readSubscriberLanguage(rawBody)];
+  const parsed = createSubscriberSchema(readSubscriberLanguage(rawBody)).safeParse(rawBody);
   if (!parsed.success) {
-    return fail(400, parsed.error.issues[0]?.message ?? SUBSCRIBER_MESSAGES.unexpected);
+    return fail(400, parsed.error.issues[0]?.message ?? messages.unexpected);
   }
   const { firstName, email, resourceSlug } = parsed.data;
   if (!dependencies.knownResourceSlugs.has(resourceSlug)) {
-    return fail(400, SUBSCRIBER_MESSAGES.unknownResource);
+    return fail(400, messages.unknownResource);
   }
 
   if ((await dependencies.checkMailDomain(readEmailDomain(email))) === "no-mail") {
-    return fail(400, SUBSCRIBER_MESSAGES.unknownEmailDomain);
+    return fail(400, messages.unknownEmailDomain);
   }
 
   const emailFingerprint = dependencies.registeredEmails ? await fingerprintEmail(email) : null;
@@ -80,7 +86,7 @@ export async function handleResourceSubscription(
     await dependencies.contactStore.saveContact({ email, firstName });
   } catch (error: unknown) {
     dependencies.reportError("enregistrement du contact impossible", error);
-    return fail(502, SUBSCRIBER_MESSAGES.unexpected);
+    return fail(502, messages.unexpected);
   }
   await rememberRegistered(dependencies, emailFingerprint);
   return succeed();

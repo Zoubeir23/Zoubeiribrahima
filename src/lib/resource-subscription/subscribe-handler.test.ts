@@ -17,6 +17,19 @@ function buildDependencies(overrides: Partial<SubscriptionDependencies> = {}) {
   return { dependencies, saveContact };
 }
 
+describe("handleResourceSubscription en anglais", () => {
+  it("répond ses erreurs en anglais quand le visiteur est en anglais", async () => {
+    const { dependencies } = buildDependencies();
+    const response = await handleResourceSubscription({ ...VALID_BODY, email: "awa", language: "en" }, dependencies);
+    expect(response).toEqual({ status: 400, body: { success: false, error: "This email address is not valid." } });
+    const unknownDomain = await handleResourceSubscription(
+      { ...VALID_BODY, language: "en" },
+      buildDependencies({ checkMailDomain: vi.fn(async () => "no-mail" as const) }).dependencies,
+    );
+    expect(unknownDomain.body).toEqual({ success: false, error: "This domain does not receive emails. Check the address." });
+  });
+});
+
 describe("handleResourceSubscription", () => {
   it("enregistre un inscrit valide, e-mail en minuscules", async () => {
     const { dependencies, saveContact } = buildDependencies();
