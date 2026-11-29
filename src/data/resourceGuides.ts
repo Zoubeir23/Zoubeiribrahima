@@ -426,6 +426,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "linkedin", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "skills-metiers-logistique-industrie-claude-code-ecc",
+    title: "Skills métiers : logistique, douane, énergie et qualité avec Claude Code",
+    summary: "Huit skills ECC qui encodent l'expertise du transport, de la douane, des stocks, de la production et de la qualité.",
+    category: "research",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
