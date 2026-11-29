@@ -393,6 +393,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "python", "typescript", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "backend-base-de-donnees-et-deploiement-claude-code-ecc",
+    title: "Backend, base de données et déploiement : les skills ECC pour livrer sans casse",
+    summary: "API, migrations, conteneurs, mise en ligne et surveillance : dix skills et trois agents pour ne rien oublier avant la production.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "typescript", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
