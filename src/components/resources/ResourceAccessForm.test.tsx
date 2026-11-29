@@ -8,12 +8,15 @@ vi.mock("@/lib/resource-subscription/submit-resource-subscription", () => ({
 }));
 
 import ResourceAccessForm from "@/components/resources/ResourceAccessForm";
+import { LanguageProvider } from "@/hooks/useLanguage";
 
 function renderForm(onUnlocked = vi.fn()) {
   render(
-    <MemoryRouter>
-      <ResourceAccessForm resourceSlug="claude-seo-audit-de-site" onUnlocked={onUnlocked} />
-    </MemoryRouter>,
+    <LanguageProvider>
+      <MemoryRouter>
+        <ResourceAccessForm resourceSlug="claude-seo-audit-de-site" onUnlocked={onUnlocked} />
+      </MemoryRouter>
+    </LanguageProvider>,
   );
   return onUnlocked;
 }
@@ -23,6 +26,29 @@ function fill(firstName: string, email: string) {
   fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: email } });
   fireEvent.click(screen.getByRole("button", { name: "Débloquer ce guide" }));
 }
+
+describe("formulaire d'accès aux ressources en anglais", () => {
+  beforeEach(() => {
+    submitResourceSubscription.mockReset();
+    window.localStorage.clear();
+    window.localStorage.setItem("language", "en");
+  });
+
+  it("affiche le formulaire, les erreurs et la langue envoyée au serveur en anglais", async () => {
+    submitResourceSubscription.mockResolvedValue({ success: true });
+    const onUnlocked = renderForm();
+    expect(screen.getByLabelText("First name")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "privacy policy" })).toHaveAttribute("href", "/privacy");
+    fireEvent.change(screen.getByLabelText("First name"), { target: { value: "Awa" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "awa@gmial.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Unlock this guide" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Did you mean awa@gmail.com?");
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "awa@gmail.com" } });
+    fireEvent.click(screen.getByRole("button", { name: "Unlock this guide" }));
+    await waitFor(() => expect(onUnlocked).toHaveBeenCalledWith("Awa"));
+    expect(submitResourceSubscription).toHaveBeenCalledWith(expect.objectContaining({ language: "en" }));
+  });
+});
 
 describe("formulaire d'accès aux ressources", () => {
   beforeEach(() => {
@@ -40,6 +66,7 @@ describe("formulaire d'accès aux ressources", () => {
       email: "awa@gmail.com",
       resourceSlug: "claude-seo-audit-de-site",
       website: "",
+      language: "fr",
     });
   });
 
@@ -54,7 +81,9 @@ describe("formulaire d'accès aux ressources", () => {
     fill("Awa", "awa@gmail.com");
     await waitFor(() => expect(secondVisit).toHaveBeenCalledWith("Awa"));
     expect(submitResourceSubscription).toHaveBeenCalledTimes(2);
-    expect(window.localStorage.length).toBe(0);
+    // Only the language choice is stored: never the access to a guide, nor the email.
+    expect(Object.keys(window.localStorage)).toEqual(["language"]);
+    expect(window.localStorage.getItem("language")).toBe("fr");
   });
 
   it("signale une faute de frappe sans appeler le serveur", () => {

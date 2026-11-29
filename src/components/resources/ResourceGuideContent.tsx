@@ -2,6 +2,8 @@ import { Check, Copy } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { useLocalizedContent } from "@/hooks/useLocalizedContent";
+import { resourcesInterfaceContent } from "@/lib/resources-interface-content";
 
 // Text of a resource guide. Every command and prompt sits in a code block with a copy button.
 
@@ -18,6 +20,7 @@ function readText(children: ReactNode): string {
 }
 
 const CodeBlock = ({ children }: { children?: ReactNode }) => {
+  const interfaceText = useLocalizedContent(resourcesInterfaceContent);
   const [isCopied, setIsCopied] = useState(false);
   const code = readText(children).replace(/\n$/, "");
 
@@ -42,7 +45,7 @@ const CodeBlock = ({ children }: { children?: ReactNode }) => {
         className="absolute right-2 top-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface-deepest)] px-3 font-mono text-xs uppercase tracking-widest text-white transition-colors duration-300 hover:border-white"
       >
         {isCopied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-        {isCopied ? "Copié" : "Copier"}
+        {isCopied ? interfaceText.copiedButton : interfaceText.copyButton}
       </button>
     </div>
   );
