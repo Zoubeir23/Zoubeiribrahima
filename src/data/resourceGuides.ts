@@ -349,6 +349,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "securite-claude-code-skills-agentshield-ecc",
+    title: "Sécuriser Claude Code : skills, agent relecteur et scanner AgentShield",
+    summary: "Trois skills de sécurité, un agent relecteur et un scanner qui audite ta configuration, avec leurs limites réelles.",
+    category: "audit",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
