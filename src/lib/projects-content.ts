@@ -35,18 +35,18 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
       },
       {
         title: "Smart-HR",
-        status: "Bientôt disponible",
+        status: "Open source",
         description:
-          "Système de gestion RH intelligent avec IA intégrée : recrutement automatisé, gestion des congés, paie et analytics avancés.",
+          "Système de gestion RH intelligent avec IA intégrée : recrutement automatisé, gestion des congés, paie et analytics avancés. Projet terminé, code ouvert sur mon GitHub.",
         tags: ["Django", "React", "TypeScript", "PostgreSQL", "Docker"],
         linkLabel: "Voir le code sur GitHub",
         repositoryUrl: "https://github.com/Zoubeir23/Smart-HR",
       },
       {
         title: "Tchokos SARL — B2B",
-        status: "En cours",
+        status: "Terminé",
         description:
-          "Plateforme e-commerce B2B sur mesure pour un grossiste mode à Douala. Catalogue centralisé, portail revendeurs, gestion des demandes d'importation et back-office admin.",
+          "Plateforme e-commerce B2B sur mesure pour un grossiste mode à Douala. Catalogue centralisé, portail revendeurs, gestion des demandes d'importation et back-office admin. Projet terminé ; le code est hébergé sur le GitHub de HooYia, l'entreprise de mon stage.",
         tags: ["Django", "Python", "PostgreSQL", "TailwindCSS"],
         linkLabel: "Voir le profil",
       },
@@ -69,18 +69,18 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
       },
       {
         title: "Smart-HR",
-        status: "Coming soon",
+        status: "Open source",
         description:
-          "Intelligent HR management system with built-in AI: automated recruitment, leave management, payroll and advanced analytics.",
+          "Intelligent HR management system with built-in AI: automated recruitment, leave management, payroll and advanced analytics. Finished project, code open on my GitHub.",
         tags: ["Django", "React", "TypeScript", "PostgreSQL", "Docker"],
         linkLabel: "View the code on GitHub",
         repositoryUrl: "https://github.com/Zoubeir23/Smart-HR",
       },
       {
         title: "Tchokos SARL — B2B",
-        status: "In progress",
+        status: "Completed",
         description:
-          "Custom B2B e-commerce platform for a fashion wholesaler in Douala. Central catalog, reseller portal, import request handling and admin back-office.",
+          "Custom B2B e-commerce platform for a fashion wholesaler in Douala. Central catalog, reseller portal, import request handling and admin back-office. Finished project; the code is hosted on the GitHub of HooYia, the company of my internship.",
         tags: ["Django", "Python", "PostgreSQL", "TailwindCSS"],
         linkLabel: "View profile",
       },

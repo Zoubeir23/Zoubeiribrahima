@@ -55,6 +55,19 @@ describe("projects section", () => {
     expect(smartHrLinks[0]).toHaveAttribute("href", SMART_HR_REPOSITORY_URL);
   });
 
+  it.each(["fr", "en"] as const)("shows Smart-HR as open source, not as coming soon (%s)", (language) => {
+    const smartHr = projectsContent[language].projects.find((project) => project.title === "Smart-HR");
+    expect(smartHr?.status).toBe("Open source");
+    expect(smartHr?.repositoryUrl).toBe(SMART_HR_REPOSITORY_URL);
+  });
+
+  it.each(["fr", "en"] as const)("shows Tchokos SARL as completed, with its code on the HooYia GitHub (%s)", (language) => {
+    const tchokos = projectsContent[language].projects.find((project) => project.title.startsWith("Tchokos"));
+    expect(tchokos?.status).toMatch(/^(Terminé|Completed)$/);
+    expect(tchokos?.description).toMatch(/HooYia/);
+    expect(tchokos?.repositoryUrl).toBeUndefined();
+  });
+
   it.each(["fr", "en"] as const)("no longer claims a founder role, a launch or a production service (%s)", (language) => {
     const everyProjectText = projectsContent[language].projects
       .map((project) => [project.title, project.status, project.description, project.linkLabel].join(" "))
