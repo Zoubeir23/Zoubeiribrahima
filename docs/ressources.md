@@ -68,6 +68,8 @@ Les tests vérifient que chaque ressource a son texte, une source en `https`, se
 
 Quatre guides décrivent le dépôt [Zoubeir23/claude-code-kit](https://github.com/Zoubeir23/claude-code-kit) : `brancher-google-search-console-a-claude-code`, `equipe-seo-32-agents-claude-code`, `orchestrer-claude-code-et-antigravity` et `socle-claude-code-claude-md-regles-agents-de-revue`.
 
+Le guide `ma-config-claude-code-complete-le-kit-pret-a-copier` décrit un autre dépôt, [Zoubeir23/claude-config](https://github.com/Zoubeir23/claude-config) : la copie publique du `~/.claude` du propriétaire (skills, agents, commandes, règles, scripts de hooks, réglages d'exemple). Ses chiffres (217 skills, 69 agents, 60 commandes) et ses commandes de restauration sont à revérifier dans le README du dépôt quand il change. Ce dépôt public est une copie filtrée : la référence (avec la mémoire `projects/`) est le dépôt privé `claude-config-private`, et le script `scripts/publish-public-config/publish-public-config.sh` de ce dépôt privé met la copie publique à jour. Ne jamais remettre `projects/` ni `plugins/` dans le dépôt public.
+
 Quand un fichier du kit change (nombre d'agents, commandes d'installation, chemins), mets le guide correspondant à jour dans le même temps. Les chiffres cités (32 agents SEO, 18 agents de revue, 11 langages, 21 outils du serveur Search Console en version 0.4.2) sont à revérifier à chaque évolution.
 
 Les agents de revue et les règles de codage viennent d'ECC (MIT, Affaan Mustafa) : l'attribution reste dans `NOTICE.md` du kit et dans le guide.

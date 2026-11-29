@@ -461,6 +461,18 @@ export const resourceGuides: readonly ResourceGuide[] = [
     updatedIsoDate: "2026-11-29",
     keywords: ["motion design", "animation", "vidéo", "reel", "lancement", "hyperframes", "ffmpeg", "elevenlabs", "voix off", "storyboard", "charte graphique", "sous-titres", "sound design", "open design"],
   },
+  {
+    slug: "ma-config-claude-code-complete-le-kit-pret-a-copier",
+    title: "Ma config Claude Code complète : clone mon dossier ~/.claude",
+    summary: "Mon dossier ~/.claude complet est sur GitHub : skills, agents, commandes, règles et hooks. Clone-le sur une nouvelle machine ou pioche dedans sans rien écraser.",
+    category: "productivity",
+    toolAuthor: "Zoubeir Ibrahima (en partie adapté d'ECC, Affaan Mustafa)",
+    toolLicense: null,
+    sourceUrl: "https://github.com/Zoubeir23/claude-config",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+    keywords: ["config", "configuration", "claude.md", "kit", "dotfiles", "clone", "github", "règles", "agents", "skills", "installation", "seo", "revue", "orchestrateur", "starter", "modèle"],
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
