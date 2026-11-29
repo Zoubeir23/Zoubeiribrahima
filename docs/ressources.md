@@ -53,8 +53,9 @@ En local (`npm run dev`), toutes les ressources sont ouvertes sans formulaire, p
 ## Ajouter une ressource
 
 1. Écris le texte dans `src/data/resources/<identifiant>.md`. Chaque commande et chaque prompt va dans un bloc de code (trois accents graves) : la page ajoute un bouton « Copier ».
-2. Ajoute l'entrée dans `src/data/resourceGuides.ts` (titre, résumé, catégorie, auteur de l'outil, licence, source en `https`).
-3. Ajoute l'adresse `https://zoubeir.me/ressources/<identifiant>` dans `public/sitemap.xml` et la ligne correspondante dans `public/llms.txt`.
+2. Écris la version anglaise dans `src/data/resources-en/<identifiant>.md` : mêmes sections (`## `), mêmes blocs de code, aucun accent français ni tiret cadratin. Le site passe en anglais avec le sélecteur de langue : un guide sans texte anglais fait échouer les tests.
+3. Ajoute l'entrée dans `src/data/resourceGuides.ts` (titre, résumé, catégorie, auteur de l'outil, licence, source en `https`), puis son titre et son résumé anglais dans `src/data/resourceGuidesEnglish.ts` (et `toolAuthor` si l'auteur contient des mots français).
+4. Ajoute l'adresse `https://zoubeir.me/ressources/<identifiant>` dans `public/sitemap.xml` et la ligne correspondante dans `public/llms.txt`.
 
 Les tests vérifient que chaque ressource a son texte, une source en `https`, ses commandes dans des blocs de code, et qu'elle figure dans le sitemap et `llms.txt`.
 
@@ -86,3 +87,7 @@ Avant de publier ou de mettre à jour un de ces guides :
 - les skills et agents `seo-*` du propriétaire ne viennent pas d'ECC : ils sont dans le guide `equipe-seo-32-agents-claude-code`.
 
 Points vérifiés à relire à chaque mise à jour : `safety-guard` est consultatif (aucun blocage réel), `/multi-plan` exige l'environnement externe ccg-workflow, `continuous-learning` est obsolète au profit de `continuous-learning-v2`.
+
+## Langues
+
+Tout le site existe en français et en anglais (sélecteur de langue, choix gardé dans le navigateur). Pour les ressources : textes dans `src/data/resources/` (français) et `src/data/resources-en/` (anglais), catalogue anglais dans `src/data/resourceGuidesEnglish.ts`, textes de l'interface dans `src/lib/resources-interface-content.ts`. Le formulaire d'accès envoie la langue du visiteur au serveur (`language`), qui répond ses erreurs dans cette langue. Le HTML pré-rendu reste en français : l'anglais s'applique côté navigateur.
