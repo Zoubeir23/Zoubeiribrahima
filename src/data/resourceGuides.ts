@@ -404,6 +404,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "typescript", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "frontend-design-et-medias-claude-code-ecc",
+    title: "Frontend, design et médias : les skills ECC pour des interfaces soignées",
+    summary: "Modèles React et Next.js, design system, test visuel, présentations HTML et génération d'images et de vidéos.",
+    category: "design",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "nextjs", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
