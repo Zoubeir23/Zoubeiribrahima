@@ -27,4 +27,12 @@ describe("submitResourceSubscription", () => {
     await expect(submitResourceSubscription(INPUT, unreadable)).resolves.toEqual(expected);
     await expect(submitResourceSubscription(INPUT, offline)).resolves.toEqual(expected);
   });
+
+  it("envoie la langue du visiteur et donne le message générique en anglais", async () => {
+    const serverFailure = vi.fn(async () => new Response(JSON.stringify({ error: "Message du serveur en français" }), { status: 502 }));
+    const result = await submitResourceSubscription({ ...INPUT, language: "en" }, serverFailure);
+    expect(result).toEqual({ success: false, error: "The sign-up did not go through. Try again in a moment." });
+    const sentBody = JSON.parse(String((serverFailure.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(sentBody.language).toBe("en");
+  });
 });

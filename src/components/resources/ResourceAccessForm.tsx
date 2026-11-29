@@ -1,8 +1,11 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useLocalizedContent } from "@/hooks/useLocalizedContent";
+import { resourcesInterfaceContent } from "@/lib/resources-interface-content";
 import { submitResourceSubscription } from "@/lib/resource-subscription/submit-resource-subscription";
 import { TRAP_FIELD_NAME } from "@/lib/resource-subscription/subscribe-handler";
-import { MAXIMUM_FIRST_NAME_LENGTH, subscriberSchema } from "@/lib/resource-subscription/subscriber-validation";
+import { MAXIMUM_FIRST_NAME_LENGTH, createSubscriberSchema } from "@/lib/resource-subscription/subscriber-validation";
 
 // First name and email in exchange for the resource library. The browser checks the format at once (typos,
 // temporary inboxes); the server checks again and verifies that the domain receives mail before saving.
@@ -17,6 +20,8 @@ interface ResourceAccessFormProps {
 }
 
 const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProps) => {
+  const { language } = useLanguage();
+  const interfaceText = useLocalizedContent(resourcesInterfaceContent);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [trapValue, setTrapValue] = useState("");
@@ -28,7 +33,7 @@ const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProp
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const parsed = subscriberSchema.safeParse({ firstName, email, resourceSlug });
+    const parsed = createSubscriberSchema(language).safeParse({ firstName, email, resourceSlug });
     if (!parsed.success) {
       setErrorMessage(parsed.error.issues[0]?.message ?? null);
       return;
@@ -36,7 +41,7 @@ const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProp
     setIsSubmitting(true);
     setErrorMessage(null);
     // The server knows which emails were already sent to Resend: the form simply sends what the visitor typed.
-    const result = await submitResourceSubscription({ ...parsed.data, website: trapValue });
+    const result = await submitResourceSubscription({ ...parsed.data, website: trapValue, language });
     setIsSubmitting(false);
     if (result.success) {
       onUnlocked(parsed.data.firstName);
@@ -51,7 +56,7 @@ const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProp
     <form onSubmit={submit} noValidate className="relative space-y-7">
       <div>
         <label htmlFor={firstNameIdentifier} className={labelClassName}>
-          Prénom
+          {interfaceText.firstNameLabel}
         </label>
         <input
           id={firstNameIdentifier}
@@ -68,7 +73,7 @@ const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProp
       </div>
       <div>
         <label htmlFor={emailIdentifier} className={labelClassName}>
-          E-mail
+          {interfaceText.emailLabel}
         </label>
         <input
           id={emailIdentifier}
@@ -104,16 +109,12 @@ const ResourceAccessForm = ({ resourceSlug, onUnlocked }: ResourceAccessFormProp
         disabled={isSubmitting}
         className="min-h-11 w-full rounded-full bg-white py-4 font-body text-sm font-semibold text-[var(--surface-deepest)] transition-colors duration-300 hover:bg-[var(--text-secondary)] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isSubmitting ? "Vérification..." : "Débloquer ce guide"}
+        {isSubmitting ? interfaceText.submitting : interfaceText.unlockButton}
       </button>
       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-        Chaque guide se débloque séparément : celui-ci n'ouvre pas les autres. Ton accès dure le temps de ta visite
-        sur la page : si tu la quittes puis reviens, le formulaire te sera redemandé. Ton e-mail n'est enregistré
-        qu'une seule fois. Ton prénom et ton e-mail servent à te tenir au courant des nouvelles ressources ; tu peux
-        demander leur suppression à tout moment.
-        Détails dans la{" "}
+        {interfaceText.accessNoticeBeforeLink}{" "}
         <Link to="/privacy" className="underline underline-offset-4 hover:text-white">
-          politique de confidentialité
+          {interfaceText.privacyPolicy}
         </Link>
         .
       </p>

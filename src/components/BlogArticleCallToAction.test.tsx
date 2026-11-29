@@ -1,16 +1,29 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import BlogArticleCallToAction from "@/components/BlogArticleCallToAction";
+import { LanguageProvider } from "@/hooks/useLanguage";
+
+afterEach(() => window.localStorage.clear());
 
 const renderCallToAction = (category?: string) =>
   render(
-    <MemoryRouter>
-      <BlogArticleCallToAction category={category} />
-    </MemoryRouter>,
+    <LanguageProvider>
+      <MemoryRouter>
+        <BlogArticleCallToAction category={category} />
+      </MemoryRouter>
+    </LanguageProvider>,
   );
 
 describe("BlogArticleCallToAction", () => {
+  it("speaks English when the site language is English", () => {
+    window.localStorage.setItem("language", "en");
+    renderCallToAction("saas");
+    expect(screen.getByRole("heading", { level: 2, name: /project in mind/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Discover my SaaS development offer" })).toHaveAttribute("href", "/services/saas");
+    expect(screen.queryByText(/projet/i)).not.toBeInTheDocument();
+  });
+
   it.each([
     ["saas", "/services/saas"],
     ["python", "/services/web-applications"],

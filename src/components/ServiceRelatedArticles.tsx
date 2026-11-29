@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SectionHeading from "@/components/SectionHeading";
-import { blogPosts } from "@/data/blogPosts";
 import { selectServiceRelatedArticles } from "@/data/serviceRelatedArticles";
+import { useLocalizedBlogPosts } from "@/hooks/useLocalizedBlogPosts";
 import type { ServiceSlug } from "@/lib/service-meta";
 
 interface ServiceRelatedArticlesProps {
@@ -11,6 +11,7 @@ interface ServiceRelatedArticlesProps {
 }
 
 const ServiceRelatedArticles = ({ serviceSlug, eyebrow, title }: ServiceRelatedArticlesProps) => {
+  const blogPosts = useLocalizedBlogPosts();
   const relatedArticles = selectServiceRelatedArticles(serviceSlug, blogPosts);
 
   if (relatedArticles.length === 0) {

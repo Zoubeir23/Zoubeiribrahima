@@ -3,10 +3,12 @@ import Emoji from "@/components/Emoji";
 import HomeTeaserSection from "@/components/HomeTeaserSection";
 import Reveal from "@/components/Reveal";
 import TechnologyIcon from "@/components/TechnologyIcon";
-import { blogPosts } from "@/data/blogPosts";
 import { certificationIssuerCount, certifications, featuredCertifications } from "@/data/certifications";
 import { useLandingContent } from "@/hooks/useLandingContent";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useLocalizedBlogPosts } from "@/hooks/useLocalizedBlogPosts";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
+import { getCertificationTitle } from "@/lib/certification-display";
 import { certificationsContent } from "@/lib/certifications-content";
 import { experienceContent } from "@/lib/experience-content";
 import { FAQ_EMOJIS } from "@/lib/icon-sets";
@@ -110,6 +112,7 @@ export const ExperienceTeaser = () => {
 export const CertificationsTeaser = () => {
   const teaser = useLocalizedContent(pageContent).teasers.certifications;
   const content = useLocalizedContent(certificationsContent);
+  const { language } = useLanguage();
 
   return (
     <HomeTeaserSection
@@ -137,7 +140,7 @@ export const CertificationsTeaser = () => {
                 key={certification.id}
                 className="rounded-full border border-[var(--surface-border)] px-3 py-1 font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]"
               >
-                {certification.featuredTitle ?? certification.title}
+                {certification.featuredTitle ?? getCertificationTitle(certification, language)}
               </li>
             ))}
           </ul>
@@ -169,6 +172,7 @@ export const FaqTeaser = () => {
 
 export const LatestArticlesTeaser = () => {
   const teaser = useLocalizedContent(pageContent).teasers.blog;
+  const blogPosts = useLocalizedBlogPosts();
   const latestPosts = selectLatestBlogPosts(blogPosts, LATEST_ARTICLES_LIMIT);
 
   return (

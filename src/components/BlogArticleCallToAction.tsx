@@ -1,22 +1,19 @@
 import { Link } from "react-router-dom";
 import type { BlogPost } from "@/data/blogPosts";
+import { useLocalizedContent } from "@/hooks/useLocalizedContent";
+import { blogInterfaceContent } from "@/lib/blog-interface-content";
 
 interface BlogArticleCallToActionProps {
   /** Category of the article; it decides which service offer the article points to. */
   category?: BlogPost["category"];
 }
 
-interface ServiceOfferLink {
-  path: string;
-  label: string;
-}
-
-// Each article links to the service its readers are most likely to need.
-const SERVICE_OFFER_LINK_BY_CATEGORY: Readonly<Record<string, ServiceOfferLink>> = {
-  saas: { path: "/services/saas", label: "Découvrir mon offre de développement SaaS" },
-  python: { path: "/services/web-applications", label: "Découvrir mon offre d'applications web Django" },
-  devops: { path: "/services/web-applications", label: "Découvrir mon offre d'applications web" },
-  frontend: { path: "/services/portfolio-websites", label: "Découvrir mon offre de sites portfolio" },
+// Each article links to the service its readers are most likely to need (the label is in blog-interface-content).
+const SERVICE_OFFER_PATH_BY_CATEGORY: Readonly<Record<string, string>> = {
+  saas: "/services/saas",
+  python: "/services/web-applications",
+  devops: "/services/web-applications",
+  frontend: "/services/portfolio-websites",
 };
 
 const secondaryLinkClassName =
@@ -25,7 +22,9 @@ const secondaryLinkClassName =
 const BlogArticleCallToAction = ({
   category,
 }: BlogArticleCallToActionProps) => {
-  const serviceOfferLink = category ? SERVICE_OFFER_LINK_BY_CATEGORY[category] : undefined;
+  const interfaceText = useLocalizedContent(blogInterfaceContent);
+  const serviceOfferPath = category ? SERVICE_OFFER_PATH_BY_CATEGORY[category] : undefined;
+  const serviceOfferLabel = category ? interfaceText.serviceOfferLabels[category] : undefined;
 
   return (
     <aside
@@ -36,22 +35,21 @@ const BlogArticleCallToAction = ({
         id="blog-article-call-to-action-title"
         className="font-display text-2xl font-black uppercase sm:text-3xl"
       >
-        Un projet <span className="text-white/35">en tête ?</span>
+        {interfaceText.callToActionTitleLead} <span className="text-white/35">{interfaceText.callToActionTitleAccent}</span>
       </h2>
       <p className="mt-3 max-w-2xl font-body text-white/80">
-        SaaS, application web ou mobile, site portfolio : je vous aide à passer de
-        l'idée à une première version en ligne.
+        {interfaceText.callToActionText}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           to="/contact"
           className="inline-flex min-h-11 items-center rounded-full bg-white px-6 py-3 font-body text-sm font-semibold text-[var(--surface-deepest)] transition-colors duration-300 hover:bg-[var(--text-secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-violet)]"
         >
-          Discuter de votre projet
+          {interfaceText.callToActionContact}
         </Link>
-        {serviceOfferLink ? (
-          <Link to={serviceOfferLink.path} className={secondaryLinkClassName}>
-            {serviceOfferLink.label}
+        {serviceOfferPath && serviceOfferLabel ? (
+          <Link to={serviceOfferPath} className={secondaryLinkClassName}>
+            {serviceOfferLabel}
           </Link>
         ) : null}
       </div>
