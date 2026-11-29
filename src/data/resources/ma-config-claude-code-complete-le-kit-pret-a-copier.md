@@ -2,22 +2,22 @@
 
 Claude Code devient vraiment utile quand on lui donne un cadre : des règles de travail, des relecteurs spécialisés, des commandes, des skills. Construire ce cadre prend des semaines d'essais.
 
-Tout mon dossier `~/.claude` est publié sur GitHub, dans le dépôt `claude-config`. Ce guide t'explique comment le récupérer : sur une nouvelle machine, ou en piochant seulement ce qui t'intéresse si tu as déjà ta propre configuration.
+Une copie de mon dossier `~/.claude` est publiée sur GitHub, dans le dépôt `claude-config`. Ma version complète, avec ma mémoire et mes notes, reste dans un dépôt privé. Ce guide t'explique comment récupérer la copie publique : sur une nouvelle machine, ou en piochant seulement ce qui t'intéresse si tu as déjà ta propre configuration.
 
 ## Deux dépôts, deux usages
 
 | Dépôt | Ce que c'est | Quand le prendre |
 | --- | --- | --- |
-| [claude-config](https://github.com/Zoubeir23/claude-config) | Mon `~/.claude` complet et portable : 217 skills, 69 agents, 60 commandes, les règles de 12 dossiers (commun et 11 langages), les scripts de hooks et un modèle de réglages. | Tu veux toute ma configuration, ou tu veux choisir dedans. |
+| [claude-config](https://github.com/Zoubeir23/claude-config) | La copie publique de mon `~/.claude` : 217 skills, 69 agents, 60 commandes, les règles de 12 dossiers (commun et 11 langages), les scripts de hooks et un modèle de réglages. | Tu veux toute ma configuration, ou tu veux choisir dedans. |
 | [claude-code-kit](https://github.com/Zoubeir23/claude-code-kit) | Une sélection prête à copier : règles, 18 agents de revue, équipe SEO, orchestrateur. Licence MIT. | Tu veux le minimum, bien rangé, avec des guides pour chaque partie. |
 
 Ce guide suit `claude-config`. Le kit reste le bon choix pour démarrer petit : voir [Le socle Claude Code](https://zoubeir.me/ressources/socle-claude-code-claude-md-regles-agents-de-revue).
 
 ## Ce que contient claude-config, et ce qu'il ne contient pas
 
-Dedans : les règles, les agents, les commandes, les skills, les contextes, les scripts des hooks et des validateurs, la liste des plugins, un fichier de réglages d'exemple (`settings.example.json`) et le `CLAUDE.md`.
+Dedans : les règles, les agents, les commandes, les skills, les contextes, les scripts des hooks et des validateurs, un fichier de réglages d'exemple (`settings.example.json`) et le `CLAUDE.md`.
 
-Dehors, volontairement : tes identifiants (`~/.claude.json`, `.credentials.json`), le vrai `settings.json`, l'historique, les sessions et les transcriptions, les caches. Le `.gitignore` fonctionne en liste blanche : un nouveau fichier est ignoré tant qu'il n'est pas autorisé.
+Dehors, volontairement : mes identifiants (`~/.claude.json`, `.credentials.json`), le vrai `settings.json`, ma mémoire et mes notes personnelles, les chemins des plugins propres à ma machine, l'historique, les sessions et les transcriptions, les caches. Le `.gitignore` fonctionne en liste blanche : un nouveau fichier est ignoré tant qu'il n'est pas autorisé.
 
 ## D'où vient chaque pièce
 
@@ -69,7 +69,6 @@ cp -R ~/claude-config-source/skills/NOM-DU-SKILL ~/.claude/skills/
 ## 3. Ce que tu ne dois pas copier tel quel
 
 - **`CLAUDE.md`** : c'est le mien, avec mes préférences personnelles (langue, ton, façon de travailler). Copie-le sous un autre nom, par exemple `CLAUDE.modele.md`, et reprends ce qui te correspond.
-- **`projects/`** : ce sont mes notes de mémoire. Elles décrivent mon environnement, pas le tien.
 - **`settings.example.json`** : un exemple, pas un réglage à garder. Relis les autorisations avant de l'activer.
 
 ## 4. L'orchestration avec Antigravity (facultatif)
@@ -110,7 +109,7 @@ Compare ma configuration ~/.claude avec ~/claude-config-source, sans rien modifi
 4. Propose un plan de copie : ce que tu copierais, ce que tu laisserais, pourquoi.
 5. Prévois une sauvegarde dans ~/sauvegarde-claude avant toute copie.
 
-Ne copie ni CLAUDE.md, ni projects/, ni settings. Attends mon accord avant d'écrire quoi que ce soit.
+Ne copie ni CLAUDE.md ni settings. Attends mon accord avant d'écrire quoi que ce soit.
 ```
 
 ## 7. Vérifie avant de faire confiance
