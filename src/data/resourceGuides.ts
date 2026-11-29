@@ -338,6 +338,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "planifier-et-explorer-avant-de-coder-claude-code-ecc",
+    title: "Planifier avant de coder : les skills ECC qui évitent de réinventer la roue",
+    summary: "Chercher ce qui existe, valider l'idée, lire la doc à jour et obtenir un plan que tu approuves avant la première ligne de code.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
