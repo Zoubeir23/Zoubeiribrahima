@@ -1,3 +1,9 @@
+import djangoGuideMarkdown from "@/data/articles-en/apprendre-django-guide-complet.md?raw";
+import dockerComposeMarkdown from "@/data/articles-en/docker-compose-orchestration-conteneurs.md?raw";
+import gitGithubGuideMarkdown from "@/data/articles-en/git-github-de-zero-a-heros-guide-complet.md?raw";
+import htmlCssGuideMarkdown from "@/data/articles-en/html-css-de-zero-a-heros-guide-complet.md?raw";
+import pythonGuideMarkdown from "@/data/articles-en/python-de-zero-a-heros-guide-complet.md?raw";
+import vibeCodingMarkdown from "@/data/articles-en/vibe-coding-et-claude-code-en-2026.md?raw";
 import chooseSaasStackMarkdown from "@/data/articles-en/choisir-la-stack-technique-d-un-saas.md?raw";
 import launchSaasMvpMarkdown from "@/data/articles-en/lancer-le-mvp-d-un-saas-checklist.md?raw";
 import priceSaasMarkdown from "@/data/articles-en/fixer-le-prix-de-son-saas.md?raw";
@@ -69,6 +75,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A complete Git and GitHub course to master version control, branches, conflicts, team workflows, pull request collaboration and SSH security.",
     intro:
       "A progressive path to learn Git and GitHub from A to Z, from the first commit to modern collaborative workflows and advanced commands.",
+    contentMarkdown: gitGithubGuideMarkdown,
     sections: [],
   },
   "html-css-de-zero-a-heros-guide-complet": {
@@ -80,6 +87,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A complete HTML/CSS course to learn web structure, modern layout, responsive design, accessibility and front-end best practices.",
     intro:
       "A progressive, hands-on guide to become autonomous in HTML and CSS: from the basics to advanced concepts such as Flexbox, Grid, responsive design and accessibility.",
+    contentMarkdown: htmlCssGuideMarkdown,
     sections: [],
   },
   "python-de-zero-a-heros-guide-complet": {
@@ -91,6 +99,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A complete, progressive Python course, from the first script to advanced concepts: OOP, testing, APIs, concurrency, databases, packaging and best practices.",
     intro:
       "A self-paced, hands-on path to learn Python from A to Z, with technical explanations, code listings, exercises and a revision sheet.",
+    contentMarkdown: pythonGuideMarkdown,
     sections: [],
   },
   "apprendre-django-guide-complet-developpeur": {
@@ -102,6 +111,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A structured A-to-Z guide to learn Django: MTV architecture, ORM, admin, templates, forms, authentication, DRF, deployment, security and performance.",
     intro:
       "This complete Django guide follows a progressive, hands-on path: from the foundations to production, with the essential concepts, the useful commands and the professional patterns.",
+    contentMarkdown: djangoGuideMarkdown,
     sections: [],
   },
   "docker-compose-orchestration-conteneurs": {
@@ -113,6 +123,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A complete technical guide to Docker Compose: architecture, YAML configuration, multi-service orchestration, network and volume management, best practices and production deployment.",
     intro:
       "Docker Compose has transformed how multi-container applications are managed. This guide covers every aspect: from the basic workflow to advanced cases, security, monitoring and troubleshooting.",
+    contentMarkdown: dockerComposeMarkdown,
     sections: [],
   },
   "vibe-coding-et-claude-code-en-2026": {
@@ -124,6 +135,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "Understand vibe coding without falling into its traps: what it really is, why it is dangerous when misused, and how to turn this trend into a productivity lever without losing control of your code.",
     intro:
       "In 2026, vibe coding is talked about as much as not using it. Some developers generate whole apps in a few minutes. Others end up with a 3,000-line project they no longer understand. In this guide, you will understand what really happens when you 'vibe', why it is a powerful tool in good hands, and a dangerous one in bad hands.",
+    contentMarkdown: vibeCodingMarkdown,
     sections: [],
   },
   "installer-claude-code-guide-2026": {
