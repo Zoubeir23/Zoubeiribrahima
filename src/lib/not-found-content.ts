@@ -6,6 +6,7 @@ export interface NotFoundContent {
   eyebrow: string;
   message: string;
   backToHome: string;
+  switchLanguage: string;
 }
 
 export const notFoundContent: Record<LandingLanguage, NotFoundContent> = {
@@ -15,6 +16,7 @@ export const notFoundContent: Record<LandingLanguage, NotFoundContent> = {
     eyebrow: "Erreur de navigation",
     message: "La page demandée est introuvable ou a été déplacée.",
     backToHome: "Retour à l'accueil",
+    switchLanguage: "Passer en anglais",
   },
   en: {
     metaTitle: "Page not found | Zoubeir Ibrahima",
@@ -22,5 +24,6 @@ export const notFoundContent: Record<LandingLanguage, NotFoundContent> = {
     eyebrow: "Navigation error",
     message: "The page you asked for could not be found or has been moved.",
     backToHome: "Back to the home page",
+    switchLanguage: "Switch to French",
   },
 };
