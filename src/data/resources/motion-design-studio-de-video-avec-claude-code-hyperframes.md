@@ -10,7 +10,7 @@ Longtemps, il fallait un logiciel de montage et des années de pratique. Avec Cl
 - **Open Design**, licence Apache-2.0 : [github.com/nexu-io/open-design](https://github.com/nexu-io/open-design). Un espace de conception où l'agent crée des animations, des prototypes et des sites.
 - **FFmpeg** : l'outil libre qui assemble et encode les vidéos.
 - **ElevenLabs** : un service de voix de synthèse, avec son serveur MCP officiel.
-- **Les prompts** : des reformulations de ma main, adaptées d'un document de prompts de motion design intitulé « Premium Animations » et signé Zane Hoyer. Je ne reproduis pas son texte : je garde la méthode (analyse, storyboard validé, animation) et je l'écris à ma façon.
+- **Les prompts** : des reformulations de ma main, adaptées d'un document de prompts de motion design. Je garde la méthode (analyse, storyboard validé, animation) et je l'écris à ma façon.
 
 Descriptions relues dans les dépôts le 29 novembre 2026.
 
@@ -105,13 +105,9 @@ Sur Mac, la commande `od` peut désigner un outil système sans rapport. Dans ce
 
 ## 6. Ajouter des voix off avec ElevenLabs
 
-Le serveur MCP local d'ElevenLabs est abandonné au profit d'un serveur hébergé, qui s'authentifie par OAuth sans que tu recopies une clé. Adresse : `https://api.elevenlabs.io/v1/mcp`. Pour l'ajouter à Claude Code :
+ElevenLabs explique lui-même comment brancher son serveur MCP à ton agent : Claude, Codex, Cursor ou tout autre client MCP. Suis la page officielle, elle est à jour : [documentation du serveur MCP hébergé d'ElevenLabs](https://elevenlabs.io/docs/agents-platform/operate/hosted-mcp).
 
-```bash
-claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp
-```
-
-Ensuite, demande une voix off pour ton script. Les crédits ElevenLabs sont nécessaires : vérifie ton offre avant de générer de longues pistes.
+Ce qu'il faut savoir avant : le serveur MCP local d'ElevenLabs est abandonné au profit d'un serveur hébergé, qui s'authentifie par OAuth, sans que tu recopies de clé. Une fois connecté, demande une voix off pour ton script. Les crédits ElevenLabs sont nécessaires : vérifie ton offre avant de générer de longues pistes.
 
 ## 7. Les prompts à coller
 
@@ -175,4 +171,4 @@ Livre la vidéo mixée et un fichier WAV contenant seulement les effets, calé s
 
 Regarde la vidéo en entier, avec le son, sur un téléphone. Contrôle la lisibilité du texte, les couleurs de ta charte et les droits de ce que tu publies : musique, voix de synthèse, polices. Un logo ou une marque qui ne t'appartient pas n'a rien à faire dans ta vidéo.
 
-Sources : [Hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), [Open Design](https://github.com/nexu-io/open-design) (Apache-2.0), [serveur MCP ElevenLabs](https://github.com/elevenlabs/elevenlabs-mcp).
+Sources : [Hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), [Open Design](https://github.com/nexu-io/open-design) (Apache-2.0), [serveur MCP hébergé d'ElevenLabs](https://elevenlabs.io/docs/agents-platform/operate/hosted-mcp).

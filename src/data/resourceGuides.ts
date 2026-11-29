@@ -332,7 +332,7 @@ export const resourceGuides: readonly ResourceGuide[] = [
     title: "Motion design : transforme Claude Code en studio de vidéo avec Hyperframes",
     summary: "Installe Hyperframes et FFmpeg, prépare tes références et ta charte graphique, puis colle des prompts pour des vidéos de lancement, des reels et du sound design.",
     category: "design",
-    toolAuthor: "HeyGen (Hyperframes) et Open Design, prompts de Zoubeir Ibrahima d'après Zane Hoyer",
+    toolAuthor: "HeyGen (Hyperframes) et Open Design, prompts de Zoubeir Ibrahima",
     toolLicense: "Apache-2.0",
     sourceUrl: "https://github.com/heygen-com/hyperframes",
     brands: ["claude", "github"],
