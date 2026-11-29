@@ -1,3 +1,7 @@
+import chooseSaasStackMarkdown from "@/data/articles-en/choisir-la-stack-technique-d-un-saas.md?raw";
+import launchSaasMvpMarkdown from "@/data/articles-en/lancer-le-mvp-d-un-saas-checklist.md?raw";
+import priceSaasMarkdown from "@/data/articles-en/fixer-le-prix-de-son-saas.md?raw";
+import validateSaasIdeaMarkdown from "@/data/articles-en/valider-une-idee-saas-en-30-jours.md?raw";
 import type { BlogPost } from "@/data/blogPosts";
 
 // English version of every blog article. The slug, the category, the cover image and the ISO dates stay those of
@@ -20,6 +24,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
       "A four-week plan to test the need, the promise and the commitment of real customers before choosing a stack.",
     intro:
       "The biggest risk of a SaaS is not technical: it is building something nobody needs. Here is how to check that quickly.",
+    contentMarkdown: validateSaasIdeaMarkdown,
     sections: [],
   },
   "choisir-la-stack-technique-d-un-saas": {
@@ -30,6 +35,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
     excerpt:
       "The five criteria that really matter when choosing a stack, and a pragmatic combination of Django, React and PostgreSQL.",
     intro: "Mastery, ecosystem, maintenance, cost and security: a method to choose without following fashions.",
+    contentMarkdown: chooseSaasStackMarkdown,
     sections: [],
   },
   "fixer-le-prix-de-son-saas": {
@@ -40,6 +46,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
     excerpt: "Subscription, usage or license: how to choose a model, adapt payment methods and test your prices.",
     intro:
       "Price is a feature of the product. It is tested, revised, and must take into account the payment methods of the target market.",
+    contentMarkdown: priceSaasMarkdown,
     sections: [],
   },
   "lancer-le-mvp-d-un-saas-checklist": {
@@ -50,6 +57,7 @@ export const blogPostEnglishTexts: Readonly<Record<string, BlogPostEnglishText>>
     excerpt: "The minimal journey, the safety net and the legal framework to plan before launching a first SaaS.",
     intro:
       "An MVP is a complete and tiny journey. Here is what must exist on launch day, and what you postpone.",
+    contentMarkdown: launchSaasMvpMarkdown,
     sections: [],
   },
   "git-github-de-zero-a-heros-guide-complet": {
