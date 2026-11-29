@@ -382,6 +382,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "skills-par-langage-claude-code-ecc",
+    title: "Skills, commandes et agents par langage : la carte ECC pour Claude Code",
+    summary: "Python, Go, Rust, Kotlin, Java, C++, Flutter, TypeScript, Django, Laravel : quoi appeler selon ton langage, avec un prompt prêt à coller.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "python", "typescript", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
