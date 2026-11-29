@@ -14,6 +14,12 @@ Sans extrait, la page d'un guide ne contenait pour Google qu'un titre, une phras
 
 Le découpage est dans `src/lib/resource-guide-preview/split-resource-guide-preview.ts`. Le plugin Vite `resource-guide-preview` (branché dans `vite.config.ts` et `vitest.config.ts`) le fait à la compilation : importer un guide avec `?resource-guide-preview` ne livre que l'extrait et les titres des sections verrouillées, jamais le texte verrouillé. Pour changer ce qui est public, déplace un titre `## ` dans le fichier du guide : le découpage suit.
 
+## Recherche
+
+La page `/ressources` a une barre de recherche (`src/components/resources/ResourceSearchBar.tsx`, logique dans `src/lib/resource-guide-search.ts`). Elle filtre côté navigateur : tous les mots tapés doivent être présents (accents et majuscules ignorés), dans le titre, le résumé, la catégorie, l'auteur de l'outil, les marques, le champ facultatif `keywords` du guide, l'extrait public et les titres des sections verrouillées. Le texte verrouillé n'est jamais cherché. Le HTML pré-rendu liste toujours toutes les ressources : la recherche ne change rien pour Google.
+
+Pour qu'un mot précis trouve un guide qui ne l'emploie pas (par exemple « responsive »), ajoute-le dans `keywords` de son entrée de `src/data/resourceGuides.ts`.
+
 ## Comment fonctionne l'inscription
 
 1. Le navigateur vérifie le prénom et l'e-mail : format, fautes de frappe courantes (`gmial.com`), adresses temporaires (`yopmail.com`...).
@@ -65,3 +71,16 @@ Quatre guides décrivent le dépôt [Zoubeir23/claude-code-kit](https://github.c
 Quand un fichier du kit change (nombre d'agents, commandes d'installation, chemins), mets le guide correspondant à jour dans le même temps. Les chiffres cités (32 agents SEO, 18 agents de revue, 11 langages, 21 outils du serveur Search Console en version 0.4.2) sont à revérifier à chaque évolution.
 
 Les agents de revue et les règles de codage viennent d'ECC (MIT, Affaan Mustafa) : l'attribution reste dans `NOTICE.md` du kit et dans le guide.
+
+## Guides issus d'ECC
+
+Neuf guides décrivent des skills, commandes et agents du projet [affaan-m/ECC](https://github.com/affaan-m/ECC) (MIT, Affaan Mustafa), classés par thème, plus le guide « Tests et vérification » : slugs terminant par `-ecc`. Ils décrivent le dépôt amont, pas la copie locale de `~/.claude`, qui a dérivé (par exemple `/quality-gate`, `/verify`, `/tdd`, `/e2e` ne sont plus ceux du dépôt, ou n'y existent plus).
+
+Avant de publier ou de mettre à jour un de ces guides :
+
+- relire chaque skill, commande et agent cité dans le dépôt amont (`gh api repos/affaan-m/ECC/contents/<chemin>`), jamais dans la copie locale ;
+- vérifier la commande d'installation dans le README (version de `ecc-universal`, voies `setup` et `/plugin install ecc@ecc`) ;
+- ne citer que ce qui existe : 112 skills locaux d'origine ECC y sont présents, `claude-api` et `project-guidelines-example` non ;
+- les skills et agents `seo-*` du propriétaire ne viennent pas d'ECC : ils sont dans le guide `equipe-seo-32-agents-claude-code`.
+
+Points vérifiés à relire à chaque mise à jour : `safety-guard` est consultatif (aucun blocage réel), `/multi-plan` exige l'environnement externe ccg-workflow, `continuous-learning` est obsolète au profit de `continuous-learning-v2`.

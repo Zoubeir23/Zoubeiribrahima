@@ -1,17 +1,28 @@
 import { ArrowUpRight } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import ResourceBrandLogos from "@/components/resources/ResourceBrandLogos";
+import ResourceSearchBar from "@/components/resources/ResourceSearchBar";
 import SiteFooter from "@/components/SiteFooter";
 import {
   resourceGuideCategoryLabels,
   resourceGuides,
+  type ResourceGuide,
   type ResourceGuideCategory,
 } from "@/data/resourceGuides";
+import { findResourceGuidePreview } from "@/data/resourceGuidePreview";
 import { usePageMetadata } from "@/hooks/usePageMetadata";
+import { filterResourceGuides } from "@/lib/resource-guide-search";
 
 // Public hub of the resource library: titles and summaries are visible and indexable, each guide opens after
 // a first name and an email (see ResourceGuidePage).
+
+// Public text only: the excerpt and the titles of the locked sections, never the locked text itself.
+const readPublicGuideText = (guide: ResourceGuide): string => {
+  const preview = findResourceGuidePreview(guide.slug);
+  return preview ? `${preview.previewMarkdown} ${preview.lockedSectionTitles.join(" ")}` : "";
+};
 
 const CATEGORY_ORDER: readonly ResourceGuideCategory[] = ["audit", "productivity", "design", "research"];
 
@@ -23,6 +34,9 @@ const ResourcesPage = () => {
     path: "/ressources",
   });
 
+  const [searchQuery, setSearchQuery] = useState("");
+  const visibleGuides = useMemo(() => filterResourceGuides(resourceGuides, searchQuery, readPublicGuideText), [searchQuery]);
+
   return (
     <div className="min-h-screen bg-[var(--surface-deepest)] font-body text-white antialiased">
       <Navbar />
@@ -33,8 +47,15 @@ const ResourcesPage = () => {
           les commandes et les prompts prêts à copier. Chaque guide se débloque séparément : laisse ton prénom et ton e-mail, le formulaire est redemandé à chaque visite.
         </p>
 
+        <ResourceSearchBar
+          query={searchQuery}
+          resultCount={visibleGuides.length}
+          totalCount={resourceGuides.length}
+          onQueryChange={setSearchQuery}
+        />
+
         {CATEGORY_ORDER.map((category) => {
-          const guides = resourceGuides.filter((guide) => guide.category === category);
+          const guides = visibleGuides.filter((guide) => guide.category === category);
           if (guides.length === 0) return null;
           const headingIdentifier = `ressources-${category}`;
           return (

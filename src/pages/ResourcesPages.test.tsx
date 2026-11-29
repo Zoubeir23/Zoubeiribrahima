@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ConsentProvider from "@/components/consent/ConsentProvider";
@@ -6,6 +6,7 @@ import { resourceBrandLogos } from "@/data/resourceBrandLogos";
 import { findResourceGuidePreview } from "@/data/resourceGuidePreview";
 import { resourceGuides } from "@/data/resourceGuides";
 import { LanguageProvider } from "@/hooks/useLanguage";
+import { filterResourceGuides } from "@/lib/resource-guide-search";
 
 const accessState = { state: "locked" as "locked" | "unlocked", unlock: vi.fn() };
 vi.mock("@/hooks/useResourceAccess", () => ({ useResourceAccess: () => accessState }));
@@ -43,6 +44,55 @@ describe("page Ressources", () => {
         `/ressources/${guide.slug}`,
       );
     });
+  });
+});
+
+describe("recherche dans les ressources", () => {
+  const searchBox = () => screen.getByRole("searchbox", { name: /rechercher une ressource/i });
+  const listedGuideHrefs = () =>
+    within(screen.getByRole("main"))
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"))
+      .filter((href) => href?.startsWith("/ressources/"));
+
+  it("montre toutes les ressources tant que rien n'est tapé", () => {
+    renderAt("/ressources");
+    expect(searchBox()).toHaveValue("");
+    expect(listedGuideHrefs()).toEqual(expect.arrayContaining(resourceGuides.map((guide) => `/ressources/${guide.slug}`)));
+    expect(listedGuideHrefs()).toHaveLength(resourceGuides.length);
+  });
+
+  it("ne garde que les ressources qui correspondent aux mots tapés, et annonce le nombre", () => {
+    renderAt("/ressources");
+    fireEvent.change(searchBox(), { target: { value: "sécurité" } });
+    const readPublicText = (guide: (typeof resourceGuides)[number]) => {
+      const preview = findResourceGuidePreview(guide.slug);
+      return preview ? `${preview.previewMarkdown} ${preview.lockedSectionTitles.join(" ")}` : "";
+    };
+    const expectedHrefs = filterResourceGuides(resourceGuides, "sécurité", readPublicText).map(
+      (guide) => `/ressources/${guide.slug}`,
+    );
+    expect(expectedHrefs.length).toBeGreaterThan(0);
+    expect(expectedHrefs.length).toBeLessThan(resourceGuides.length);
+    expect(listedGuideHrefs()).toEqual(expectedHrefs);
+    expect(screen.getByRole("status")).toHaveTextContent(String(expectedHrefs.length));
+  });
+
+  it("trouve le guide frontend avec le mot « responsive », absent de son titre", () => {
+    renderAt("/ressources");
+    fireEvent.change(searchBox(), { target: { value: "responsive" } });
+    expect(listedGuideHrefs()).toContain("/ressources/frontend-design-et-medias-claude-code-ecc");
+  });
+
+  it("dit quand rien ne correspond et permet d'effacer la recherche", () => {
+    renderAt("/ressources");
+    fireEvent.change(searchBox(), { target: { value: "zzzzintrouvable" } });
+    expect(screen.getByText(/aucune ressource ne correspond/i)).toBeInTheDocument();
+    expect(listedGuideHrefs).toThrow();
+    fireEvent.click(screen.getByRole("button", { name: /effacer la recherche/i }));
+    expect(searchBox()).toHaveValue("");
+    expect(screen.queryByText(/aucune ressource ne correspond/i)).not.toBeInTheDocument();
+    expect(listedGuideHrefs()).toHaveLength(resourceGuides.length);
   });
 });
 
