@@ -66,7 +66,7 @@ Les tests vérifient que chaque ressource a son texte, une source en `https`, se
 
 ## Guides issus du kit public
 
-Quatre guides décrivent le dépôt [Zoubeir23/claude-code-kit](https://github.com/Zoubeir23/claude-code-kit) : `brancher-google-search-console-a-claude-code`, `equipe-seo-32-agents-claude-code`, `orchestrer-claude-code-et-antigravity` et `socle-claude-code-claude-md-regles-agents-de-revue`.
+Cinq guides décrivent le dépôt [Zoubeir23/claude-code-kit](https://github.com/Zoubeir23/claude-code-kit) : `brancher-google-search-console-a-claude-code`, `equipe-seo-32-agents-claude-code`, `orchestrer-claude-code-et-antigravity`, `socle-claude-code-claude-md-regles-agents-de-revue` et `ma-config-claude-code-complete-le-kit-pret-a-copier` (la vue d'ensemble, qui renvoie vers les quatre autres).
 
 Quand un fichier du kit change (nombre d'agents, commandes d'installation, chemins), mets le guide correspondant à jour dans le même temps. Les chiffres cités (32 agents SEO, 18 agents de revue, 11 langages, 21 outils du serveur Search Console en version 0.4.2) sont à revérifier à chaque évolution.
 
