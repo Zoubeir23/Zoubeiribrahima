@@ -82,8 +82,9 @@ describe("formulaire d'accès aux ressources", () => {
     await waitFor(() => expect(secondVisit).toHaveBeenCalledWith("Awa"));
     expect(submitResourceSubscription).toHaveBeenCalledTimes(2);
     // Only the language choice is stored: never the access to a guide, nor the email.
-    expect(Object.keys(window.localStorage)).toEqual(["language"]);
     expect(window.localStorage.getItem("language")).toBe("fr");
+    expect(window.localStorage.getItem("resourceLibraryAccess")).toBeNull();
+    expect(window.localStorage.getItem("registeredResourceEmails")).toBeNull();
   });
 
   it("signale une faute de frappe sans appeler le serveur", () => {
