@@ -371,6 +371,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "boucles-et-agents-paralleles-claude-code-ecc",
+    title: "Boucles autonomes et agents en parallèle : les modèles ECC avec garde-fous",
+    summary: "Laisser Claude travailler seul ou à plusieurs, avec conditions d'arrêt, contrôles qualité et limites claires.",
+    category: "productivity",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
