@@ -415,6 +415,17 @@ export const resourceGuides: readonly ResourceGuide[] = [
     brands: ["claude", "nextjs", "github"],
     updatedIsoDate: "2026-11-29",
   },
+  {
+    slug: "contenu-recherche-et-reseaux-sociaux-claude-code-ecc",
+    title: "Contenu, recherche et réseaux sociaux : les skills ECC pour écrire et publier",
+    summary: "Articles dans ta voix, posts adaptés à chaque réseau, recherche sourcée et dossiers investisseurs avec Claude Code.",
+    category: "research",
+    toolAuthor: "Affaan Mustafa (ECC)",
+    toolLicense: "MIT",
+    sourceUrl: "https://github.com/affaan-m/ECC",
+    brands: ["claude", "linkedin", "github"],
+    updatedIsoDate: "2026-11-29",
+  },
 ];
 
 export function findResourceGuide(slug: string | undefined): ResourceGuide | undefined {
