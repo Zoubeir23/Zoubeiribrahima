@@ -58,6 +58,14 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
         tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
         linkLabel: "Voir le profil",
       },
+      {
+        title: "DocFlowAI",
+        status: "Prototype",
+        description:
+          "Prototype de SaaS pour cabinets médicaux et cliniques : tableau de bord des rendez-vous et des patients, agent IA conversationnel qui prend des rendez-vous par chat, constructeur de site vitrine et paiements par carte ou crypto.",
+        tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+        linkLabel: "Voir le profil",
+      },
     ],
     githubAllProjects: "Voir tous mes projets sur GitHub",
   },
@@ -97,6 +105,14 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
         status: "In progress",
         description:
           "French-language SaaS for content creation and assisted prospecting on LinkedIn, driven from an AI agent through an MCP server: scheduled posts, memory of your writing style, mandatory approval before anything is published. Closed beta, under development.",
+        tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+        linkLabel: "View profile",
+      },
+      {
+        title: "DocFlowAI",
+        status: "Prototype",
+        description:
+          "SaaS prototype for medical practices and clinics: appointment and patient dashboard, a conversational AI agent that books appointments by chat, a website builder and payments by card or crypto.",
         tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
         linkLabel: "View profile",
       },
