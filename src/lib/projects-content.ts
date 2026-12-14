@@ -50,6 +50,14 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
         tags: ["Django", "Python", "PostgreSQL", "TailwindCSS"],
         linkLabel: "Voir le profil",
       },
+      {
+        title: "Postlyne",
+        status: "En cours",
+        description:
+          "SaaS francophone de création de contenu et de prospection assistée sur LinkedIn, piloté depuis un agent IA grâce à un serveur MCP : posts programmés, mémoire du style d'écriture, approbation obligatoire avant toute publication. Bêta fermée, en développement.",
+        tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+        linkLabel: "Voir le profil",
+      },
     ],
     githubAllProjects: "Voir tous mes projets sur GitHub",
   },
@@ -82,6 +90,14 @@ export const projectsContent: Record<LandingLanguage, ProjectsContent> = {
         description:
           "Custom B2B e-commerce platform for a fashion wholesaler in Douala. Central catalog, reseller portal, import request handling and admin back-office. Finished project; the code is hosted on the GitHub of HooYia, the company of my internship.",
         tags: ["Django", "Python", "PostgreSQL", "TailwindCSS"],
+        linkLabel: "View profile",
+      },
+      {
+        title: "Postlyne",
+        status: "In progress",
+        description:
+          "French-language SaaS for content creation and assisted prospecting on LinkedIn, driven from an AI agent through an MCP server: scheduled posts, memory of your writing style, mandatory approval before anything is published. Closed beta, under development.",
+        tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
         linkLabel: "View profile",
       },
     ],

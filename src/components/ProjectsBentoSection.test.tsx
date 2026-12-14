@@ -68,6 +68,16 @@ describe("projects section", () => {
     expect(tchokos?.repositoryUrl).toBeUndefined();
   });
 
+  it.each(["fr", "en"] as const)("lists Postlyne as a project still in progress, without a repository link (%s)", (language) => {
+    const postlyne = projectsContent[language].projects.find((project) => project.title === "Postlyne");
+    expect(postlyne, "Postlyne").toBeDefined();
+    expect(postlyne?.status).toMatch(/^(En cours|In progress)$/);
+    expect(postlyne?.description).toMatch(/LinkedIn/);
+    expect(postlyne?.description).toMatch(/MCP/);
+    expect(postlyne?.repositoryUrl).toBeUndefined();
+    expect(postlyne?.tags).toEqual(expect.arrayContaining(["Next.js", "TypeScript", "Supabase"]));
+  });
+
   it.each(["fr", "en"] as const)("no longer claims a founder role, a launch or a production service (%s)", (language) => {
     const everyProjectText = projectsContent[language].projects
       .map((project) => [project.title, project.status, project.description, project.linkLabel].join(" "))

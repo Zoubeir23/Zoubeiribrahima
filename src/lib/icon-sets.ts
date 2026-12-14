@@ -42,6 +42,7 @@ const TECHNOLOGY_EMOJIS: Record<string, string> = {
   react: "⚛️",
   "react 18": "⚛️",
   "react native": "📱",
+  "next.js": "▲",
   typescript: "🔷",
   django: "🎸",
   python: "🐍",

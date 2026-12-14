@@ -8,6 +8,7 @@ export const TECHNOLOGY_LOGO_PATHS: Record<string, string> = {
   "react 18": logoPath("react"),
   "react.js": logoPath("react"),
   "react native": logoPath("react"),
+  "next.js": logoPath("nextjs"),
   typescript: logoPath("typescript"),
   javascript: logoPath("javascript"),
   vite: logoPath("vite"),
