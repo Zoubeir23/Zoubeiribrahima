@@ -78,6 +78,15 @@ describe("projects section", () => {
     expect(postlyne?.tags).toEqual(expect.arrayContaining(["Next.js", "TypeScript", "Supabase"]));
   });
 
+  it.each(["fr", "en"] as const)("lists DocFlowAI as a prototype, without a repository link (%s)", (language) => {
+    const docFlow = projectsContent[language].projects.find((project) => project.title === "DocFlowAI");
+    expect(docFlow, "DocFlowAI").toBeDefined();
+    expect(docFlow?.status).toBe("Prototype");
+    expect(docFlow?.description).toMatch(/IA|AI/);
+    expect(docFlow?.repositoryUrl).toBeUndefined();
+    expect(docFlow?.tags).toEqual(expect.arrayContaining(["Next.js", "TypeScript", "Supabase"]));
+  });
+
   it.each(["fr", "en"] as const)("no longer claims a founder role, a launch or a production service (%s)", (language) => {
     const everyProjectText = projectsContent[language].projects
       .map((project) => [project.title, project.status, project.description, project.linkLabel].join(" "))
