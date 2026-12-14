@@ -67,9 +67,14 @@ export const experienceContent: Record<LandingLanguage, ExperienceContent> = {
     ],
     education: [
       {
+        degree: "Master Data Science et Intelligence Artificielle (M1)",
+        school: "ISI — Institut Supérieur d'Informatique, Dakar",
+        period: "2026 — en cours",
+      },
+      {
         degree: "Licence IAGE",
         school: "ISI — Institut Supérieur d'Informatique, Dakar",
-        period: "2023 — 2026 (en cours)",
+        period: "2023 — 2026",
       },
       {
         degree: "BTS Informatique de Gestion",
@@ -119,9 +124,14 @@ export const experienceContent: Record<LandingLanguage, ExperienceContent> = {
     ],
     education: [
       {
+        degree: "Master's degree in Data Science and Artificial Intelligence (year 1)",
+        school: "ISI — Higher Institute of Computer Science, Dakar",
+        period: "2026 — ongoing",
+      },
+      {
         degree: "Bachelor's degree in Business Computing (IAGE)",
         school: "ISI — Higher Institute of Computer Science, Dakar",
-        period: "2023 — 2026 (ongoing)",
+        period: "2023 — 2026",
       },
       {
         degree: "BTS in Business Computing (higher technician diploma)",

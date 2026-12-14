@@ -136,6 +136,25 @@ describe("experience content follows the CV", () => {
     }
   });
 
+  it("lists the ongoing Master in Data Science and AI first, started in 2026 and not finished", () => {
+    for (const language of ["fr", "en"] as const) {
+      const [latestDegree] = experienceContent[language].education;
+      expect(latestDegree.degree, `${language} degree`).toMatch(/Master/);
+      expect(latestDegree.degree, `${language} degree subject`).toMatch(/Data Science/);
+      expect(latestDegree.degree, `${language} degree subject`).toMatch(/Intelligence|Artificial/);
+      expect(latestDegree.school, `${language} school`).toMatch(/ISI/);
+      expect(latestDegree.school, `${language} school`).toContain("Dakar");
+      expect(latestDegree.period, `${language} period`).toMatch(/^2026 — (en cours|ongoing)$/);
+    }
+  });
+
+  it("does not present the bachelor's degree as ongoing once the Master has started", () => {
+    for (const language of ["fr", "en"] as const) {
+      const bachelor = experienceContent[language].education.find((item) => /IAGE/.test(item.degree));
+      expect(bachelor?.period, `${language} bachelor`).toBe("2023 — 2026");
+    }
+  });
+
   it("describes Snapfolioo as an open source project with its authentication and storage", () => {
     for (const language of ["fr", "en"] as const) {
       const snapfolioo = projectsContent[language].projects.find((project) => project.title === "Snapfolioo");
