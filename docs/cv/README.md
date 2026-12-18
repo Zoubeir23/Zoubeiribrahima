@@ -1,11 +1,22 @@
 # CV
 
-`cv-zoubeir-ibrahima-amed.pdf` : le CV de référence (version du 14 décembre 2026), gardé dans le dépôt pour son historique.
+Copies de référence des CV, gardées dans le dépôt pour leur historique :
 
-Le bouton « CV PDF » du site (section Contact) télécharge `public/CV.pdf`. Quand le CV change, remplace les deux fichiers par la même version :
+- `cv-zoubeir-ibrahima-amed-fr.pdf` : version française
+- `cv-zoubeir-ibrahima-amed-en.pdf` : version anglaise (mise à jour du 18 décembre 2026)
+
+Le site propose le CV dans la langue du visiteur (boutons de l'accueil et de la page Contact), d'après `src/lib/cv-files.ts` :
+
+| Langue | Fichier servi | Nom du téléchargement |
+|---|---|---|
+| Français | `public/CV.pdf` (adresse historique `/CV.pdf`) | `Zoubeir-Ibrahima-Amed-CV.pdf` |
+| Anglais | `public/CV-en.pdf` | `Zoubeir-Ibrahima-Amed-CV-EN.pdf` |
+
+Quand un CV change, remplace la copie de `docs/cv` et le fichier de `public/` par la même version :
 
 ```bash
-cp docs/cv/cv-zoubeir-ibrahima-amed.pdf public/CV.pdf
+cp docs/cv/cv-zoubeir-ibrahima-amed-fr.pdf public/CV.pdf
+cp docs/cv/cv-zoubeir-ibrahima-amed-en.pdf public/CV-en.pdf
 ```
 
-Le CV contient un numéro de téléphone et une adresse e-mail, déjà publics sur la page Contact.
+Un test vérifie que les copies et les fichiers servis sont identiques. Les CV contiennent un numéro de téléphone et une adresse e-mail, déjà publics sur la page Contact.

@@ -41,7 +41,9 @@ describe("HeroSection", () => {
   it("translates the CV action in English", () => {
     window.localStorage.setItem("language", "en");
     renderHero();
-    expect(screen.getByRole("link", { name: "Download my CV" })).toHaveAttribute("href", "/CV.pdf");
+    const cvLink = screen.getByRole("link", { name: "Download my CV" });
+    expect(cvLink).toHaveAttribute("href", "/CV-en.pdf");
+    expect(cvLink).toHaveAttribute("download", "Zoubeir-Ibrahima-Amed-CV-EN.pdf");
   });
 
   it("shows the translated location", () => {
