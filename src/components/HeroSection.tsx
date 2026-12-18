@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Download, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import Emoji from "@/components/Emoji";
 import { useLandingContent } from "@/hooks/useLandingContent";
@@ -74,6 +74,14 @@ const HeroSection = () => {
                 <Emoji symbol="📂" className="mr-2" />
                 {hero.secondaryAction}
               </Link>
+              <a
+                href="/CV.pdf"
+                download="Zoubeir-Ibrahima-Amed-CV.pdf"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-3 py-3.5 font-body text-sm font-semibold text-[var(--text-secondary)] underline-offset-4 transition-colors duration-300 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-violet)]"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {hero.cvAction}
+              </a>
             </div>
 
             <ul
