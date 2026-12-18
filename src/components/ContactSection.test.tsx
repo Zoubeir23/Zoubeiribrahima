@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ConsentProvider from "@/components/consent/ConsentProvider";
 import ContactSection from "@/components/ContactSection";
@@ -27,6 +27,20 @@ describe("ContactSection", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("offers the CV in French, and in English when the site is in English", () => {
+    renderContact();
+    const frenchLink = screen.getByRole("link", { name: /CV PDF/ });
+    expect(frenchLink).toHaveAttribute("href", "/CV.pdf");
+    expect(frenchLink).toHaveAttribute("download", "Zoubeir-Ibrahima-Amed-CV.pdf");
+    cleanup();
+
+    window.localStorage.setItem("language", "en");
+    renderContact();
+    const englishLink = screen.getByRole("link", { name: /Resume PDF/ });
+    expect(englishLink).toHaveAttribute("href", "/CV-en.pdf");
+    expect(englishLink).toHaveAttribute("download", "Zoubeir-Ibrahima-Amed-CV-EN.pdf");
   });
 
   it("sends the form payload as JSON and confirms success", async () => {

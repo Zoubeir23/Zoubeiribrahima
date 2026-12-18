@@ -13,10 +13,12 @@ import ConsentGate from "@/components/consent/ConsentGate";
 import Reveal from "@/components/Reveal";
 import SectionHeading, { type SectionHeadingLevel } from "@/components/SectionHeading";
 import { useLandingContent } from "@/hooks/useLandingContent";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useLocalizedContent } from "@/hooks/useLocalizedContent";
 import { contactChannels, contactConfig, SITE_DOMAIN } from "@/lib/contact-config";
 import { buildBookingEmbedUrl } from "@/lib/contact-channels";
 import { contactContent } from "@/lib/contact-content";
+import { getCvFile } from "@/lib/cv-files";
 
 const FORM_ENDPOINT = "https://formspree.io/f/xaqovjqb";
 const NAME_MAX_LENGTH = 100;
@@ -55,6 +57,8 @@ const InfoRow = ({ icon: Icon, label, children }: InfoRowProps) => (
 
 const ContactSection = ({ headingAs }: { headingAs?: SectionHeadingLevel }) => {
   const contact = useLocalizedContent(contactContent);
+  const { language } = useLanguage();
+  const cvFile = getCvFile(language);
   const { booking } = useLandingContent();
   const formRef = useRef<HTMLFormElement | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -275,8 +279,8 @@ const ContactSection = ({ headingAs }: { headingAs?: SectionHeadingLevel }) => {
                   LinkedIn
                 </a>
                 <a
-                  href="/CV.pdf"
-                  download="Zoubeir-Ibrahima-Amed-CV.pdf"
+                  href={cvFile.href}
+                  download={cvFile.downloadName}
                   className={pillLinkClassName}
                 >
                   {contact.downloadCvLabel}
