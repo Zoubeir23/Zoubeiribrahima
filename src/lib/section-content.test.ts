@@ -155,6 +155,21 @@ describe("experience content follows the CV", () => {
     }
   });
 
+  it("lists the career-ops open source contribution as a current remote activity, after the Smart Group internship", () => {
+    for (const language of ["fr", "en"] as const) {
+      const experiences = experienceContent[language].experiences;
+      const careerOps = experiences.find((item) => item.company.startsWith("career-ops"));
+      expect(careerOps, `${language} career-ops`).toBeDefined();
+      expect(experiences.indexOf(careerOps!), `${language} order`).toBe(1);
+      expect(careerOps?.isCurrent, `${language} current`).toBe(true);
+      expect(careerOps?.period, `${language} period`).toMatch(/2026/);
+      expect(careerOps?.location, `${language} location`).toMatch(/distance|Remote/i);
+      expect(careerOps?.description, `${language} description`).toMatch(/85/);
+      expect(careerOps?.description, `${language} description`).toMatch(/Senjob/);
+      expect(careerOps?.description, `${language} description`).toMatch(/MyCareersFuture/);
+    }
+  });
+
   it("describes Snapfolioo as an open source project with its authentication and storage", () => {
     for (const language of ["fr", "en"] as const) {
       const snapfolioo = projectsContent[language].projects.find((project) => project.title === "Snapfolioo");
