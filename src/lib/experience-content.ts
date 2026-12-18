@@ -55,6 +55,16 @@ export const experienceContent: Record<LandingLanguage, ExperienceContent> = {
         tags: [],
       },
       {
+        company: "career-ops (open source)",
+        role: "Contributeur open source",
+        period: "Avr. 2026 — Présent",
+        location: "À distance",
+        isCurrent: true,
+        description:
+          "Plus de 85 pull requests mergées sur career-ops (plus de 85 000 étoiles GitHub), un outil open source de recherche d'emploi piloté par des agents IA. Nouveaux connecteurs d'offres d'emploi : Senjob (Sénégal), Job Bank Canada et MyCareersFuture (Singapour). Corrections de bugs, tests et sécurité.",
+        tags: ["Node.js", "Agents IA", "Open source", "Tests"],
+      },
+      {
         company: "HooYia",
         role: "Stagiaire développeur backend (CDD)",
         period: "Févr. 2026 — Avr. 2026 · 3 mois",
@@ -110,6 +120,16 @@ export const experienceContent: Record<LandingLanguage, ExperienceContent> = {
         isCurrent: true,
         description: "Designing and building SaaS platforms.",
         tags: [],
+      },
+      {
+        company: "career-ops (open source)",
+        role: "Open source contributor",
+        period: "Apr 2026 — Present",
+        location: "Remote",
+        isCurrent: true,
+        description:
+          "More than 85 merged pull requests on career-ops (more than 85,000 GitHub stars), an open source job search tool driven by AI agents. New job board connectors: Senjob (Senegal), Job Bank Canada and MyCareersFuture (Singapore). Bug fixes, tests and security.",
+        tags: ["Node.js", "AI agents", "Open source", "Tests"],
       },
       {
         company: "HooYia",
