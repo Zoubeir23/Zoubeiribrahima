@@ -29,6 +29,21 @@ describe("HeroSection", () => {
     expect(screen.getByRole("link", { name: landingContent.fr.hero.secondaryAction })).toHaveAttribute("href", "/projects");
   });
 
+  it("offers the CV as a discreet third action that downloads the PDF, never replacing the two main actions", () => {
+    renderHero();
+    const cvLink = screen.getByRole("link", { name: landingContent.fr.hero.cvAction });
+    expect(cvLink).toHaveAttribute("href", "/CV.pdf");
+    expect(cvLink).toHaveAttribute("download", "Zoubeir-Ibrahima-Amed-CV.pdf");
+    expect(screen.getByRole("link", { name: landingContent.fr.hero.primaryAction })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: landingContent.fr.hero.secondaryAction })).toHaveAttribute("href", "/projects");
+  });
+
+  it("translates the CV action in English", () => {
+    window.localStorage.setItem("language", "en");
+    renderHero();
+    expect(screen.getByRole("link", { name: "Download my CV" })).toHaveAttribute("href", "/CV.pdf");
+  });
+
   it("shows the translated location", () => {
     renderHero();
     expect(screen.getByText(landingContent.fr.hero.location)).toBeInTheDocument();

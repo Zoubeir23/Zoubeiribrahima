@@ -34,6 +34,7 @@ export interface LandingContent {
     subtitle: string;
     primaryAction: string;
     secondaryAction: string;
+    cvAction: string;
     tickerLabel: string;
     tickerItems: string[];
     trustBadges: string[];
@@ -123,6 +124,7 @@ const frenchContent: LandingContent = {
       "Développeur freelance : SaaS, applications web et mobiles et sites portfolio, pour des clients en France comme à l'international.",
     primaryAction: "Démarrer un projet",
     secondaryAction: "Voir mes projets",
+    cvAction: "Télécharger mon CV",
     tickerLabel: "Domaines d'intervention",
     tickerItems: ["SaaS", "Applications web", "Applications mobiles", "Sites portfolio"],
     trustBadges: ["Freelance", "100 % à distance", "Clients nationaux et internationaux"],
@@ -268,6 +270,7 @@ const englishContent: LandingContent = {
       "Freelance developer: SaaS, web and mobile applications and portfolio websites, for clients in France and worldwide.",
     primaryAction: "Start a project",
     secondaryAction: "See my work",
+    cvAction: "Download my CV",
     tickerLabel: "Areas of work",
     tickerItems: ["SaaS", "Web applications", "Mobile applications", "Portfolio websites"],
     trustBadges: ["Freelance", "100% remote", "National and international clients"],
